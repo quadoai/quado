@@ -1,0 +1,913 @@
+# Golden 300 (docs/quado-model-training.md B4, Stage D gate 2): written 2026-11-29 after run 2's data was built,
+# never trained on. Labels come from the teacher (tools/quado-dataset.kt, source blind-golden), checked by hand;
+# owner review pending. The talk world (tools/quado-talk.kt).
+
+== golden event 1
+> Physio Thursday at 4:30pm
+
+== golden event 2
+> Parents evening next Tuesday from 6 to 8pm
+
+== golden event 3
+> Coffee with Priya tomorrow at 10
+
+== golden event 4
+> Book signing at the library Saturday 2pm
+
+== golden event 5
+> Swim lesson Friday at 5
+
+== golden event 6
+> Job interview with Northwind on Monday at 11am
+
+== golden event 7
+> Dinner at Nonna's Sunday at 7pm
+
+== golden event 8
+> Car service appointment Wednesday 9am
+
+== golden event 9
+> Team offsite on the 15th, all day
+
+== golden event 10
+> Call with the landlord tomorrow at 3
+
+== golden event 11
+> Choir rehearsal every Thursday at 7pm
+
+== golden event 12
+> Lab meeting Monday 1pm for 90 minutes
+
+== golden event 13
+> Flu shot at the pharmacy Friday at noon
+
+== golden event 14
+> Yoga every weekday at 6:30am
+
+== golden event 15
+> Movie night Saturday at 8
+
+== golden event 16
+> Guitar lesson next Wednesday 4pm for 45 minutes
+
+== golden event 17
+> Brunch with the girls Sunday at 11
+
+== golden event 18
+> Midterm exam December 10 at 9am
+
+== golden event 19
+> Tutoring session tomorrow 5 to 6pm
+
+== golden event 20
+> Conference call with Tokyo Thursday at 8pm
+
+== golden event 21
+> Haircut on Saturday at 9:30
+
+== golden event 22
+> Wedding rehearsal Friday at 6pm at St Mark's
+
+== golden event 23
+> Pottery class Tuesdays at 7
+
+== golden event 24
+> Doctor's appointment on Dec 4 at 2:15pm
+
+== golden event 25
+> Farmers market Saturday morning at 8
+
+== golden event 26
+> Volunteer shift at the shelter Sunday 10am to 2pm
+
+== golden event 27
+> Date night Friday at 7:30
+
+== golden event 28
+> Department meeting tomorrow at 9, remind me 10 minutes before
+
+== golden event 29
+> Kids' recital Thursday at 6 in the school hall
+
+== golden event 30
+> Quarterly review next Monday from 2 to 4
+
+== golden event 31
+> Run club every Saturday at 7am
+
+== golden event 32
+> Eye exam Wednesday at 10:45
+
+== golden event 33
+> Lunch with Omar tomorrow at 12:30 at Cafe Rio
+
+== golden event 34
+> Thesis defense on the 18th at 1pm
+
+== golden event 35
+> Football practice Tuesday and Thursday at 5
+
+== golden event 36
+> Bake sale Friday from 3 to 5
+
+== golden event 37
+> Webinar on budgeting Wednesday at noon
+
+== golden event 38
+> Piano recital Sunday at 4pm
+
+== golden event 39
+> Meet the contractor Monday at 8am
+
+== golden event 40
+> Study session with Lena tonight at 9
+
+== golden event 41
+> Vet checkup for Milo next Friday at 3
+
+== golden event 42
+> Board meeting on December 8 at 10am for two hours
+
+== golden event 43
+> Climbing gym Wednesday at 6pm
+
+== golden event 44
+> Book club next Thursday at 7
+
+== golden event 45
+> Dentist cleaning on the 22nd at 11
+
+== golden event 46
+> Graduation ceremony Saturday at 10am
+
+== golden event 47
+> Sprint planning every other Monday at 10
+
+== golden event 48
+> Call grandma Sunday at 5pm
+
+== golden event 49
+> Ballet class every Wednesday at 4
+
+== golden event 50
+> Open house Saturday 1 to 3pm
+
+== golden task 1
+> Buy a birthday present for Dad
+
+== golden task 2
+> Renew the car insurance by Friday
+
+== golden task 3
+> Email the HR team about my leave
+
+== golden task 4
+> Pick up the prescription tomorrow
+
+== golden task 5
+> Clean out the fridge
+
+== golden task 6
+> Finish the lab report by Thursday
+
+== golden task 7
+> Order more coffee beans
+
+== golden task 8
+> Text Sam about the weekend
+
+== golden task 9
+> Return the library books by Monday
+
+== golden task 10
+> Pay the water bill
+
+== golden task 11
+> Book a plumber
+
+== golden task 12
+> Print the boarding passes
+
+== golden task 13
+> Sort the recycling tonight
+
+== golden task 14
+> Write the conference abstract by the 12th
+
+== golden task 15
+> remind me to call the bank tomorrow at 9
+
+== golden task 16
+> Mow the lawn this weekend
+
+== golden task 17
+> Cancel the magazine subscription
+
+== golden task 18
+> Schedule a vet visit for Milo
+
+== golden task 19
+> Get the bike tyres pumped
+
+== golden task 20
+> Send the slides to Professor Lee
+
+== golden task 21
+> remind me to take the bins out tonight
+
+== golden task 22
+> Update the budget spreadsheet
+
+== golden task 23
+> Buy stamps
+
+== golden task 24
+> Fill in the visa form by Wednesday
+
+== golden task 25
+> Charge the camera batteries
+
+== golden task 26
+> Iron my shirt for the interview
+
+== golden task 27
+> Back up the photos this week
+
+== golden task 28
+> Call the electrician
+
+== golden task 29
+> Hang the new shelves
+
+== golden task 30
+> Review Jamal's pull request by end of day
+
+== golden task 31
+> don't let me forget to water the tomatoes
+
+== golden task 32
+> I need to book a table for Friday
+
+== golden task 33
+> Make a dentist appointment
+
+== golden task 34
+> Change the smoke alarm battery
+
+== golden task 35
+> Defrost the chicken tonight
+
+== golden task 36
+> Reply to the landlord's email
+
+== golden task 37
+> Pack the gym bag
+
+== golden task 38
+> Find a gift for the secret Santa by the 18th
+
+== golden task 39
+> Wash the car on Sunday
+
+== golden task 40
+> Get cash for the market
+
+== golden task 41
+> Submit the expense report, it's urgent
+
+== golden task 42
+> Clear my inbox
+
+== golden task 43
+> Order new contact lenses
+
+== golden task 44
+> Sign the permission slip
+
+== golden task 45
+> Bring snacks for the team on Friday
+
+== golden task 46
+> Research flights to Lisbon
+
+== golden task 47
+> Practice the presentation
+
+== golden task 48
+> Fix the squeaky door
+
+== golden task 49
+> Pay Ana back for dinner
+
+== golden task 50
+> Read chapter 7 before class on Tuesday
+
+== golden note 1
+> note: the door code is 2580
+
+== golden note 2
+> make a note called Gift ideas with scarf, book, candles
+
+== golden note 3
+> jot this down: Lena's new number is 555 0198
+
+== golden note 4
+> write a note: things to ask the doctor, rash, sleep, vitamins
+
+== golden note 5
+> save this: parking is on level 3, bay 41
+
+== golden note 6
+> new note Recipes to try with ramen and shakshuka
+
+== golden note 7
+> note to self: the plumber charges 80 an hour
+
+== golden note 8
+> make a list of books to read: Piranesi, Klara and the Sun
+
+== golden note 9
+> take a note: meeting moved, budget cut by 10 percent
+
+== golden note 10
+> note: wifi at grandma's is sunflower22
+
+== golden note 11
+> create a note called Packing list with charger, adapter, passport
+
+== golden note 12
+> write down that the bike lock code is 1123
+
+== golden note 13
+> note: Sam's allergies are peanuts and shellfish
+
+== golden note 14
+> jot down: try the new ramen place on 5th
+
+== golden note 15
+> make a note: car registration due in March
+
+== golden note 16
+> note to self: compliment Priya's talk
+
+== golden note 17
+> new note Movie list: Past Lives, Aftersun
+
+== golden note 18
+> write a note titled Questions for landlord: heating, deposit
+
+== golden note 19
+> save a note that the spare key is under the blue pot
+
+== golden note 20
+> make a shopping list: oats, bananas, coffee
+
+== golden note 21
+> note: gym locker is 212
+
+== golden note 22
+> jot this: dentist said floss more
+
+== golden note 23
+> note about the trip: book the train, pack boots
+
+== golden note 24
+> make a note: Mum's flight lands at 6:40
+
+== golden note 25
+> write a note: ideas for the blog, habits, focus
+
+== golden done 1
+> I bought the milk
+
+== golden done 2
+> done with the essay
+
+== golden done 3
+> called mom
+
+== golden done 4
+> filed the taxes
+
+== golden done 5
+> booked the flights to Denver
+
+== golden done 6
+> mark buy milk as done
+
+== golden done 7
+> tick off call mom
+
+== golden done 8
+> the essay is handed in
+
+== golden done 9
+> I finished filing taxes
+
+== golden done 10
+> flights are booked
+
+== golden done 11
+> milk's bought
+
+== golden done 12
+> I've called mom
+
+== golden done 13
+> taxes done
+
+== golden done 14
+> check off hand in the essay
+
+== golden done 15
+> finished booking the flights
+
+== golden done 16
+> got the milk
+
+== golden done 17
+> spoke to mom
+
+== golden done 18
+> handed in the essay this morning
+
+== golden done 19
+> mark the taxes complete
+
+== golden done 20
+> Denver flights are sorted
+
+== golden done 21
+> milk done
+
+== golden done 22
+> completed call mom
+
+== golden done 23
+> the taxes are finished
+
+== golden done 24
+> essay submitted
+
+== golden done 25
+> tick the flights off
+
+== golden delete 1
+> delete the dentist
+
+== golden delete 2
+> remove buy milk
+
+== golden delete 3
+> cancel lunch with Sam
+
+== golden delete 4
+> get rid of the gym
+
+== golden delete 5
+> delete the groceries note
+
+== golden delete 6
+> remove the team meeting
+
+== golden delete 7
+> trash call mom
+
+== golden delete 8
+> delete file taxes
+
+== golden delete 9
+> cancel the dentist appointment
+
+== golden delete 10
+> remove the trip ideas note
+
+== golden delete 11
+> delete book flights to Denver
+
+== golden delete 12
+> scrap the gym session
+
+== golden delete 13
+> take lunch with Sam off my calendar
+
+== golden delete 14
+> delete the essay outline note
+
+== golden delete 15
+> remove hand in the essay
+
+== golden delete 16
+> cancel gym tomorrow
+
+== golden delete 17
+> bin the groceries note
+
+== golden delete 18
+> delete my lunch with Sam
+
+== golden delete 19
+> remove the dentist from my calendar
+
+== golden delete 20
+> get rid of buy milk
+
+== golden move 1
+> call mom is urgent
+
+== golden move 2
+> move buy milk to do first
+
+== golden move 3
+> file taxes isn't urgent
+
+== golden move 4
+> delegate buy milk
+
+== golden move 5
+> put the essay in do first
+
+== golden move 6
+> book flights to Denver can wait
+
+== golden move 7
+> move call mom to schedule
+
+== golden move 8
+> put file taxes in eliminate
+
+== golden move 9
+> the flights are urgent now
+
+== golden move 10
+> buy milk isn't important
+
+== golden move 11
+> move the essay to delegate
+
+== golden move 12
+> call mom can go to eliminate
+
+== golden move 13
+> make file taxes urgent
+
+== golden move 14
+> put buy milk on the to do list
+
+== golden move 15
+> flights to Denver go in schedule
+
+== golden move 16
+> the essay isn't urgent anymore
+
+== golden move 17
+> mom's call is top priority
+
+== golden move 18
+> move taxes to do first
+
+== golden move 19
+> drop buy milk to eliminate
+
+== golden move 20
+> put call mom in delegate
+
+== golden resched 1
+> move the dentist to Friday
+
+== golden resched 2
+> push the gym to 8am
+
+== golden resched 3
+> reschedule lunch with Sam to tomorrow
+
+== golden resched 4
+> move the team meeting to 11
+
+== golden resched 5
+> push the essay to next Monday
+
+== golden resched 6
+> change call mom to Saturday
+
+== golden resched 7
+> move file taxes to the 20th
+
+== golden resched 8
+> dentist is now at 4pm
+
+== golden resched 9
+> push lunch with Sam to 1:30
+
+== golden resched 10
+> move the gym to Thursday
+
+== golden resched 11
+> can we move the dentist to next week
+
+== golden resched 12
+> reschedule the essay to Friday
+
+== golden resched 13
+> make buy milk due tomorrow
+
+== golden resched 14
+> move flights to Denver to the 5th
+
+== golden resched 15
+> the team meeting is moving to Wednesday
+
+== golden resched 16
+> push gym to tomorrow evening at 6
+
+== golden resched 17
+> shift lunch with Sam to Friday at noon
+
+== golden resched 18
+> move call mom to tonight
+
+== golden resched 19
+> dentist moved to Monday at 9
+
+== golden resched 20
+> push taxes back a week
+
+== golden resched 21
+> move the essay deadline to Thursday 5pm
+
+== golden resched 22
+> reschedule gym to Saturday morning
+
+== golden resched 23
+> move lunch to 2
+
+== golden resched 24
+> push the dentist an hour later
+
+== golden resched 25
+> change the team meeting to 3pm
+
+== golden resched 26
+> move buy milk to Sunday
+
+== golden resched 27
+> flights to Denver by Friday now
+
+== golden resched 28
+> move the gym session to 7:30am
+
+== golden resched 29
+> reschedule call mom for Sunday afternoon
+
+== golden resched 30
+> put the dentist on Thursday at 10
+
+== golden question 1
+> what's on Friday?
+
+== golden question 2
+> what do I have tomorrow morning?
+
+== golden question 3
+> when is the dentist?
+
+== golden question 4
+> am I free Saturday afternoon?
+
+== golden question 5
+> when is the essay due?
+
+== golden question 6
+> where is lunch with Sam?
+
+== golden question 7
+> what's left to do this week?
+
+== golden question 8
+> how busy is Thursday?
+
+== golden question 9
+> do I have anything tonight?
+
+== golden question 10
+> what's in the groceries note?
+
+== golden question 11
+> when's my next gym session?
+
+== golden question 12
+> what should I do first today?
+
+== golden question 13
+> how does next week look?
+
+== golden question 14
+> is there anything on Sunday?
+
+== golden question 15
+> what time is the team meeting?
+
+== golden question 16
+> what's due soon?
+
+== golden question 17
+> when am I seeing Sam?
+
+== golden question 18
+> what do I have on Monday?
+
+== golden question 19
+> am I free at 3 tomorrow?
+
+== golden question 20
+> what's overdue?
+
+== golden question 21
+> how many tasks do I have?
+
+== golden question 22
+> what's my day like?
+
+== golden question 23
+> when do I fly to Denver?
+
+== golden question 24
+> do I have the dentist this week?
+
+== golden question 25
+> what's on my calendar today?
+
+== golden offtopic 1
+> what's the weather in Paris?
+
+== golden offtopic 2
+> who won the World Cup in 2018?
+
+== golden offtopic 3
+> write a haiku about rain
+
+== golden offtopic 4
+> how do I make lasagna?
+
+== golden offtopic 5
+> what's 48 divided by 6?
+
+== golden offtopic 6
+> tell me about black holes
+
+== golden offtopic 7
+> translate thank you into Spanish
+
+== golden offtopic 8
+> who is the prime minister of Canada?
+
+== golden offtopic 9
+> recommend a podcast
+
+== golden offtopic 10
+> what's the population of Japan?
+
+== golden offtopic 11
+> how do I change a tyre?
+
+== golden offtopic 12
+> explain inflation
+
+== golden offtopic 13
+> write my essay for me
+
+== golden offtopic 14
+> what's a good name for a cat?
+
+== golden offtopic 15
+> who painted the Mona Lisa?
+
+== golden offtopic 16
+> how far is the moon?
+
+== golden offtopic 17
+> give me a workout plan
+
+== golden offtopic 18
+> what's the best laptop to buy?
+
+== golden offtopic 19
+> summarise the latest news
+
+== golden offtopic 20
+> how do I learn to code?
+
+== golden offtopic 21
+> what does DNA stand for?
+
+== golden offtopic 22
+> tell me a fun fact
+
+== golden offtopic 23
+> what's the exchange rate for euros?
+
+== golden offtopic 24
+> how many calories in an apple?
+
+== golden offtopic 25
+> who wrote Hamlet?
+
+== golden several 1
+> Dentist Friday at 3 and buy milk tomorrow
+
+== golden several 2
+> Call the plumber and pay the gas bill
+
+== golden several 3
+> Gym Monday at 7am. Lunch with Omar Tuesday at noon.
+
+== golden several 4
+> buy eggs, bread and coffee
+
+== golden several 5
+> Email Lee tomorrow and print the slides Thursday
+
+== golden several 6
+> Swim Saturday at 9 and brunch Sunday at 11
+
+== golden several 7
+> Pick up Milo from the vet at 5 and order pizza
+
+== golden several 8
+> Renew my passport and book the train to Leeds
+
+== golden several 9
+> Team lunch Wednesday at 12:30 and yoga Thursday at 6
+
+== golden several 10
+> water the plants, take out the bins and call grandma
+
+== golden several 11
+> Coffee with Priya Monday at 9, then call the bank
+
+== golden several 12
+> Haircut Saturday at 10 and buy a present for Dad
+
+== golden several 13
+> Lab report due Friday and physics lecture Thursday at 2
+
+== golden several 14
+> Pay rent on the 1st and cancel the gym trial
+
+== golden several 15
+> Movie Friday at 8 and dinner Saturday at 7
+
+== golden several 16
+> Text Sam and email the landlord
+
+== golden several 17
+> Doctor Tuesday at 4 and pharmacy after
+
+== golden several 18
+> Book flights and pack for Lisbon
+
+== golden several 19
+> Choir Thursday 7pm and piano Sunday 4pm
+
+== golden several 20
+> Clean the bathroom and vacuum the stairs on Saturday
+
+== golden follow 1
+> Coffee with Priya Thursday at 10
+> move it to 11
+
+== golden follow 2
+> Buy batteries
+> make it urgent
+
+== golden follow 3
+> Call the bank tomorrow
+> actually Friday
+
+== golden follow 4
+> Physio Monday at 4
+> cancel that
+
+== golden follow 5
+> Return the parcel
+> done
+
+== golden follow 6
+> Swim lesson Friday at 5
+> push it to Saturday
+
+== golden follow 7
+> Pay the gas bill
+> it's not urgent
+
+== golden follow 8
+> Book club Thursday at 7
+> change it to 8pm
+
+== golden follow 9
+> Order printer ink
+> I did it already
+
+== golden follow 10
+> Lunch with Omar tomorrow at noon
+> move it to Wednesday

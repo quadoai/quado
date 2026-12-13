@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quado · Private AI planner for tasks, calendar and notes</title>
+<meta name="description" content="A planner with a four box matrix, a calendar, notes and an assistant that runs on your own device. No sign up, nothing tracked. Android, Windows, Mac, Linux and your browser.">
+<meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#00292b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quadoai.com/">
+<meta property="og:title" content="Quado · Say it once. Quado sorts the rest.">
+<meta property="og:description" content="Tasks, calendar, notes and an assistant that runs on your own device. No sign up. Nothing tracked.">
+<meta property="og:image" content="https://quadoai.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@QuadoAI">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://quadoai.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://quadoai.com/#site","name":"Quado","alternateName":["Quado AI","quadoai"],"url":"https://quadoai.com/","publisher":{"@id":"https://quadoai.com/#org"}},{"@type":"Organization","@id":"https://quadoai.com/#org","name":"Dubsar LLC","url":"https://dubsarllc.com","logo":"https://quadoai.com/icon-512.png","email":"ask@quadoai.com"},{"@type":"SoftwareApplication","name":"Quado","sameAs":["https://x.com/QuadoAI","https://bsky.app/profile/quadoai.com","https://www.youtube.com/@quadoai","https://www.reddit.com/user/quadoai","https://github.com/quadoai"],"applicationCategory":"ProductivityApplication","operatingSystem":"Android, Windows, macOS, Linux","url":"https://quadoai.com/","description":"A planner with an assistant that runs on your own device: tasks, calendar, notes and a four box matrix that tells you what to do first. No sign up, nothing tracked.","publisher":{"@id":"https://quadoai.com/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Plus","price":"5","priceCurrency":"USD"},{"@type":"Offer","name":"Ultra","price":"7","priceCurrency":"USD"}]}]}</script>
+<link rel="preload" href="/fonts/quadrant-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/quadrant-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.motion="full"</script>
+<link rel="stylesheet" href="/quado.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="os-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4V11.5H21V3z"/></symbol>
+  <symbol id="os-mac" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+  <symbol id="os-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.2-.3 3.6-.8 1.6-2.6 3.6-2.6 6.4 0 1 .3 1.8.9 2.4-.6.4-1.4.6-1.4 1.4 0 .9 1.4 1.1 3 1.1 1.4 0 2.6-.5 4-.5s2.6.5 4 .5c1.6 0 3-.2 3-1.1 0-.8-.8-1-1.4-1.4.6-.6.9-1.4.9-2.4 0-2.8-1.8-4.8-2.6-6.4-.7-1.4-.3-2.2-.3-3.6C15.6 3.9 14.2 2 12 2zm-1.6 4.2c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1zm3.2 0c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1zM12 9.4c.9 0 2 .6 2 1.1 0 .4-1 1.2-2 1.2s-2-.8-2-1.2c0-.5 1.1-1.1 2-1.1z"/></symbol>
+  <symbol id="os-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.5l1.7-3a.4.4 0 0 0-.7-.4l-1.8 3A10 10 0 0 0 12 8a10 10 0 0 0-4.8 1.1l-1.8-3a.4.4 0 0 0-.7.4l1.7 3A9 9 0 0 0 2 17h20a9 9 0 0 0-4.4-7.5zM7.5 14.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></symbol>
+  <symbol id="os-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="os-iphone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
+  <symbol id="gem" viewBox="0 0 64 64">
+    <defs>
+      <clipPath id="gq0"><rect x="0" y="0" width="30.6" height="30.6"/></clipPath><clipPath id="gq1"><rect x="33.4" y="0" width="30.6" height="30.6"/></clipPath>
+      <clipPath id="gq2"><rect x="0" y="33.4" width="30.6" height="30.6"/></clipPath><clipPath id="gq3"><rect x="33.4" y="33.4" width="30.6" height="30.6"/></clipPath>
+    </defs>
+    <g clip-path="url(#gq0)"><polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="#f99377"/><polygon points="25.5,15 38.5,15 49,25.5 49,38.5 38.5,49 25.5,49 15,38.5 15,25.5" fill="#faa68f"/></g>
+    <g clip-path="url(#gq1)"><polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="#076d6e"/><polygon points="25.5,15 38.5,15 49,25.5 49,38.5 38.5,49 25.5,49 15,38.5 15,25.5" fill="#348888"/></g>
+    <g clip-path="url(#gq2)"><polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="#016162"/><polygon points="25.5,15 38.5,15 49,25.5 49,38.5 38.5,49 25.5,49 15,38.5 15,25.5" fill="#147575"/></g>
+    <g clip-path="url(#gq3)"><polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="#015a5b"/><polygon points="25.5,15 38.5,15 49,25.5 49,38.5 38.5,49 25.5,49 15,38.5 15,25.5" fill="#006869"/></g>
+    <path d="M32 28.6Q32.6 31.4 35.4 32Q32.6 32.6 32 35.4Q31.4 32.6 28.6 32Q31.4 31.4 32 28.6Z" fill="#ff7a45"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the page</a>
+<header class="pillnav" id="nav">
+  <a class="brand" href="/" aria-label="Quado home"><svg class="brand-mark" aria-hidden="true"><use href="#gem"/></svg><span>Quado</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#features">Features</a><a href="#day">How it works</a><a href="#privacy">Privacy</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-go btn-sm js-get" href="#download"><svg class="os js-os" aria-hidden="true"><use href="#os-windows"/></svg><span class="js-get-short">Download</span></a>
+</header>
+
+<main id="main">
+<section class="g-hero" aria-labelledby="hero-h">
+  <div class="g-hero-copy">
+    <p class="news"><span class="new">New</span><span class="js-launch">Launching Sunday, December 13</span><span aria-hidden="true">→</span></p>
+    <h1 id="hero-h" class="serif-xl">Say it once.<br>Quado sorts<br>the rest.</h1>
+    <p class="lead">Tasks, calendar and notes, sorted by what matters.<br>With an assistant that runs on your own device.</p>
+    <div class="cta"><a class="btn btn-go js-get" href="#download"><svg class="os js-os" aria-hidden="true"><use href="#os-windows"/></svg><span class="js-get-label">Download for free</span><span aria-hidden="true">↓</span></a></div>
+    <p class="avail"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Available for Windows, Mac, Linux, Android and your browser</p>
+  </div>
+  <div class="g-hero-art">
+    <div class="art-block" aria-hidden="true"></div>
+    <div class="art-burst" aria-hidden="true"></div>
+<div class="stagebox">
+  <figure class="window live" aria-label="Quado on a computer, sorting what you type into four boxes">
+    <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Quado</span></div>
+    <div class="win-body" aria-hidden="true">
+      <aside class="win-side">
+        <b><svg class="brand-mark"><use href="#gem"/></svg> Quado</b>
+        <span class="on">Matrix</span><span>Calendar</span><span>Notes</span><span>Habits</span>
+        <small>Coming up</small><span class="up"><i class="c-sc"></i>Physics · 10:00</span><span class="up"><i class="c-do"></i>Rent · Friday</span>
+      </aside>
+      <div class="win-main">
+        <div class="win-head"><span class="eyebrow">Eisenhower matrix</span><strong>Morning, Sam</strong></div>
+        <div class="mx" id="liveMx">
+          <div class="mq q-do" data-q="do"><h4><i></i>Do first <em>1</em></h4><p class="t">Pay rent<small>Friday</small></p></div>
+          <div class="mq q-sc" data-q="sc"><h4><i></i>Schedule <em>1</em></h4><p class="t">Read chapter 4<small>Wednesday</small></p></div>
+          <div class="mq q-de" data-q="de"><h4><i></i>Delegate <em>1</em></h4><p class="t">Reply to the group chat</p></div>
+          <div class="mq q-el" data-q="el"><h4><i></i>Eliminate <em>1</em></h4><p class="t">Sort old downloads</p></div>
+        </div>
+        <div class="win-ask"><span>Ask Quado</span><b class="typed" id="liveAsk"></b><i class="caret"></i></div>
+      </div>
+    </div>
+  </figure>
+  <figure class="phone live" aria-label="Quado on a phone, answering in plain words">
+    <div class="ph-notch" aria-hidden="true"></div>
+    <div class="ph-head" aria-hidden="true"><svg class="brand-mark"><use href="#gem"/></svg><b>Quado</b><span>on this phone</span></div>
+    <div class="ph-chat" id="phoneChat" aria-hidden="true"><p class="me">dentist thursday at 4</p><p class="it">That's in. Dentist is Thursday from 4:00 to 5:00 PM. I'll remind you 15 minutes before.</p><p class="card">Dentist<small>Thu · 4:00 to 5:00 PM</small></p></div>
+    <div class="ph-ask" aria-hidden="true"><span id="phoneAsk">Ask Quado</span><i></i></div>
+  </figure>
+</div>
+
+  </div>
+</section>
+<section class="g-feat" id="features" aria-labelledby="feat-h">
+  <div class="g-feat-copy">
+    <h2 id="feat-h" class="serif-l reveal">Effortless planning,<br>sorted instantly.</h2>
+    <ul class="g-rows">
+      <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11h8M12 16h8M12 21h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Runs on your device,</b> so nothing you write is sent anywhere</span></li>
+      <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12a16 16 0 0 1 22 0M9 17a10 10 0 0 1 14 0M13 22a4 4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 6l20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Works with no internet,</b> the assistant included</span></li>
+      <li class="reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 17l5 5 11-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tells you what to do first,</b> with four boxes instead of a long list</span></li>
+    </ul>
+  </div>
+  <figure class="g-feat-mock reveal" aria-hidden="true">
+    <div class="win-bar"><i></i><i></i><i></i><span>Quado</span></div>
+    <div class="fm-body">
+      <p class="fm-title">Today</p>
+      <p class="fm-said">“rent friday, essay due tomorrow 9am, call mom sunday at 6, maybe sort old photos”</p>
+      <div class="fm-out"><span class="c1">Pay rent<small>Do first · Friday</small></span><span class="c1">Essay due<small>Do first · Tomorrow 9 AM</small></span><span class="c2">Call mom<small>Schedule · Sunday 6 PM</small></span><span class="c4">Sort old photos<small>Eliminate</small></span></div>
+      <p class="fm-toggle"><span>My words</span><span class="on">Sorted</span></p>
+    </div>
+  </figure>
+</section>
+<section class="g-dark" aria-labelledby="band-h">
+  <h2 id="band-h" class="serif-m">Works everywhere you do</h2>
+  <div class="logos">
+    <span><svg><use href="#os-windows"/></svg>Windows</span><span><svg><use href="#os-mac"/></svg>macOS</span><span><svg><use href="#os-linux"/></svg>Linux</span><span><svg><use href="#os-android"/></svg>Android</span>
+    <span><svg><use href="#os-browser"/></svg>Chrome</span><span><svg><use href="#os-browser"/></svg>Brave</span><span><svg><use href="#os-browser"/></svg>Edge</span><span><svg><use href="#os-browser"/></svg>Arc</span>
+  </div>
+  <p class="band-note">One key covers every device. Link them with a QR code, sealed end to end.</p>
+</section>
+<section class="g-day" id="day" aria-labelledby="day-h">
+  <h2 id="day-h" class="serif-l reveal">From the first coffee<br>to the last note.</h2>
+  <div class="day-grid">
+    <div class="day-tabs" role="tablist" aria-label="A day with Quado">
+      <button type="button" role="tab" aria-selected="true" data-k="0"><span>Morning</span><i></i></button>
+      <button type="button" role="tab" aria-selected="false" data-k="1"><span>Afternoon</span><i></i></button>
+      <button type="button" role="tab" aria-selected="false" data-k="2"><span>Evening</span><i></i></button>
+      <p class="day-text" id="dayText">Write everything down in one go. Quado splits it up, reads every date and time, and puts each thing in the right box.</p>
+    </div>
+    <div class="day-card art-a" aria-hidden="true">
+      <div class="dc dc0 on">
+        <div class="win-bar"><i></i><i></i><i></i></div>
+        <p class="dc-title">Morning, Sam</p>
+        <div class="mini4"><span class="m1">Pay rent</span><span class="m2">Read chapter 4</span><span class="m3">Reply to the group chat</span><span class="m4">Sort old downloads</span></div>
+        <div class="brief"><b>Your brief</b><p>Two things are due today. You're free from 1 to 5. Start with the essay.</p></div>
+      </div>
+      <div class="dc dc1">
+        <div class="win-bar"><i></i><i></i><i></i></div>
+        <p class="dc-title">Thursday</p>
+        <div class="cal-strip"><b class="ev1">Physics · 10:00</b><b class="ev2">Essay draft · 1:00</b><b class="ev3">Gym · 6:00</b></div>
+        <div class="brief"><b>Plan my day</b><p>The essay fits from 1 to 3, between Physics and the gym.</p></div>
+      </div>
+      <div class="dc dc2">
+        <div class="win-bar"><i></i><i></i><i></i></div>
+        <p class="dc-title">Lecture 7</p>
+        <span class="nl" style="--w:90%"></span><span class="nl" style="--w:70%"></span><span class="nl" style="--w:80%"></span>
+        <div class="brief"><b>Quado found</b><p>Problem set due Thursday · Read chapter 5. Added to your tasks.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Why Quado: six reasons, each one showing itself. -->
+<section class="block" id="why" aria-labelledby="why-h">
+  <p class="eyebrow reveal">Why Quado</p>
+  <h2 id="why-h" class="h2 reveal">Less planning.<br><em>More of what matters.</em></h2>
+  <div class="why">
+    <article class="wcard reveal">
+      <div class="wart a-first" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h3>It tells you what to do first.</h3><p>Four boxes turn a long list into a short one. You never stare at forty tasks wondering where to start.</p>
+    </article>
+    <article class="wcard reveal">
+      <div class="wart a-say" aria-hidden="true"><span class="bubble">dentist thursday at 4</span><span class="card">Dentist · Thu 4:00 PM</span></div>
+      <h3>Say it once.</h3><p>Type or speak the way you talk. Quado reads the day, the time and the place, files it, and gives you an Undo.</p>
+    </article>
+    <article class="wcard reveal">
+      <div class="wart a-private" aria-hidden="true"><b>0 B</b><span>sent to us today</span></div>
+      <h3>Private by design.</h3><p>The assistant runs on your own phone or computer. Your words never reach us, so they can never train anything.</p>
+    </article>
+    <article class="wcard reveal">
+      <div class="wart a-offline" aria-hidden="true"><svg class="wifi" viewBox="0 0 64 52"><g fill="none" stroke-linecap="round"><path d="M6 18a37 37 0 0 1 52 0" stroke-width="5"/><path d="M15 28a24 24 0 0 1 34 0" stroke-width="5"/><path d="M24 38a11 11 0 0 1 16 0" stroke-width="5"/></g><circle cx="32" cy="46" r="4"/><path class="slash" d="M10 6L54 50" stroke-width="5" stroke-linecap="round"/></svg><span class="added">Added offline</span></div>
+      <h3>Works with no internet.</h3><p>The planner and the assistant work on a plane, in a basement, anywhere. Nothing waits on a server.</p>
+    </article>
+    <article class="wcard reveal">
+      <div class="wart a-devices" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="link"></span></div>
+      <h3>Every screen, one key.</h3><p>Android, Windows, Mac, Linux and your browser. Link them with a QR code, sealed end to end.</p>
+    </article>
+    <article class="wcard reveal">
+      <div class="wart a-price" aria-hidden="true"><s>$6</s><b>$5</b><span>a month</span></div>
+      <h3>Fair, simple pricing.</h3><p>Free is the whole planner. Plus is $5 a month here, less than the big planners, with no sign up at all.</p>
+    </article>
+  </div>
+</section>
+
+<!-- The matrix: the page's one scroll story -->
+<section class="story" id="matrix" aria-labelledby="matrix-h">
+  <div class="story-intro">
+    <p class="eyebrow reveal">The matrix</p>
+    <h2 id="matrix-h" class="h2 reveal">Know what matters today.<br><em>Four boxes, one short list.</em></h2>
+  </div>
+  <div class="story-grid">
+    <div class="stage" aria-hidden="true">
+      <div class="big-mx">
+        <div class="bq bq1"><h4>Do first</h4><p>Pay rent</p><p>Finish the report</p></div>
+        <div class="bq bq2"><h4>Schedule</h4><p>Plan the trip</p><p>Read chapter 4</p></div>
+        <div class="bq bq3"><h4>Delegate</h4><p>Reply to the group chat</p></div>
+        <div class="bq bq4"><h4>Eliminate</h4><p>Sort old downloads</p></div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><span class="num">01</span><h3>Do first.</h3><p>Urgent and important. Quado reads deadlines and due dates and puts these on top, so you always know where to start.</p></li>
+      <li><span class="num">02</span><h3>Schedule.</h3><p>Important, not urgent. The work that moves your life forward gets a day of its own, before it turns into an emergency.</p></li>
+      <li><span class="num">03</span><h3>Delegate.</h3><p>Urgent, not important. Hand it off, let Quado remind you to check in, and stop carrying it around in your head.</p></li>
+      <li><span class="num">04</span><h3>Eliminate.</h3><p>Neither. Let it go without guilt. A long list becomes a short one you can actually finish.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="g-band" id="assistant" aria-labelledby="as-h">
+  <div class="g-band-copy">
+    <p class="kicker">Ask Quado</p>
+    <h2 id="as-h" class="serif-xl">Your day,<br>one question<br>away</h2>
+  </div>
+  <div class="askbox" aria-live="polite">
+    <p class="ask-q" id="askQ"></p>
+    <p class="ask-a" id="askA"></p>
+    <div class="ask-chips" id="chips">
+      <button type="button" data-a="Here's today: essay draft 9 to 11, lunch at 12, call the bank at 2, and a free hour at 4.">plan my day</button>
+      <button type="button" data-a="Three things: the essay tomorrow, rent on Friday and the problem set on Thursday.">what's due this week?</button>
+      <button type="button" data-a="Moved. The gym is Friday at 7:00 AM, same time as before.">move the gym to Friday</button>
+      <button type="button" data-a="Sunday is open after 11, once brunch ends.">am I free Sunday?</button>
+      <button type="button" data-a="The essay, in four steps: outline, draft, edit, submit. Each one has its own day.">break the essay into steps</button>
+    </div>
+  </div>
+</section>
+<!-- Try it: entirely in this page, nothing typed leaves it. -->
+<section class="block center" id="trysec" aria-labelledby="try-h">
+  <p class="eyebrow reveal">Try it right here</p>
+  <h2 id="try-h" class="h2 reveal">Type anything.<br><em>Watch it land.</em></h2>
+  <p class="sub reveal">This little version runs in your browser and sends nothing anywhere. The real Quado reads far more.</p>
+  <div class="demo reveal" id="demo">
+    <div class="tabs" role="tablist" aria-label="Try it in">
+      <button type="button" role="tab" id="tab-mx" aria-selected="true" aria-controls="pane-mx">Matrix</button>
+      <button type="button" role="tab" id="tab-cal" aria-selected="false" aria-controls="pane-cal">Calendar</button>
+    </div>
+    <form id="ask" class="ask" autocomplete="off">
+      <label class="sr" for="askText">Something you need to do</label>
+      <input id="askText" maxlength="90" placeholder="Type anything you need to do">
+      <button class="btn btn-ink btn-sm" type="submit">Add it</button>
+    </form>
+    <div class="tries" id="tries" aria-label="Examples">
+      <button type="button">Essay due tomorrow at 9am</button><button type="button">Dentist Thursday at 4</button><button type="button">Plan the trip to Lisbon</button><button type="button">Buy groceries tonight</button><button type="button">Maybe learn the guitar someday</button>
+    </div>
+    <div id="pane-mx" role="tabpanel" aria-labelledby="tab-mx" class="cells">
+      <div class="cell q-do" data-q="do"><h4><i></i>Do first</h4></div>
+      <div class="cell q-sc" data-q="sc"><h4><i></i>Schedule</h4></div>
+      <div class="cell q-de" data-q="de"><h4><i></i>Delegate</h4></div>
+      <div class="cell q-el" data-q="el"><h4><i></i>Eliminate</h4></div>
+    </div>
+    <div id="pane-cal" role="tabpanel" aria-labelledby="tab-cal" class="week" hidden></div>
+    <p class="said-line" id="said" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="g-panel" id="notes" aria-labelledby="notes-h">
+  <div class="g-panel-head">
+    <h3 id="notes-h" class="serif-s reveal">Notes that turn into plans</h3>
+    <p class="reveal">Write the way you think, or let Quado listen to the lecture. It finds every date and to do inside your note, puts them in the right box, and sums the whole thing up in a few lines.</p>
+  </div>
+  <div class="g-panel-art art-c" aria-hidden="true">
+    <div class="nwin" id="noteDemo">
+      <div class="win-bar"><i></i><i></i><i></i><span>Notes</span></div>
+      <div class="nbody">
+        <p class="ntitle">Biology, lecture 7</p>
+        <p class="nline" data-t="Cell membranes control what goes in and out."></p>
+        <p class="nline" data-t="Quiz on chapter 6 |next Tuesday|."></p>
+        <p class="nline" data-t="Lab report due |Friday at 5|."></p>
+        <p class="nline" data-t="Get the field trip form signed."></p>
+        <div class="nbar"><span class="nq"><svg class="brand-mark"><use href="#gem"/></svg>Quado</span><span class="npill">Make tasks</span><span class="npill">Sum it up</span></div>
+      </div>
+    </div>
+    <div class="nside">
+      <div class="nsum"><b>In short</b><p>Membranes pick what crosses. A quiz Tuesday and a lab report Friday.</p></div>
+      <div class="ntasks"><span class="nt c1">Lab report<small>Do first · Fri 5 PM</small></span><span class="nt c2">Chapter 6 quiz<small>Schedule · Tue</small></span><span class="nt c3">Field trip form<small>Delegate</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="g-panel" aria-labelledby="next-h">
+  <div class="g-panel-head">
+    <h3 id="next-h" class="serif-s reveal">Knows what's next</h3>
+    <p class="reveal">Connect your Google, Outlook or iCloud calendar and Quado knows your day. Five minutes before each meeting or class it taps you with what it is and where, and one tap starts your notes for it. Read on your device, never through us.</p>
+  </div>
+  <div class="g-panel-art art-b" aria-hidden="true">
+    <div class="menubar"><svg class="brand-mark"><use href="#gem"/></svg><span class="mb-i"></span><span class="mb-i"></span><span class="mb-t">Thu 10:58</span></div>
+    <div class="upnext"><i></i><div><b>Physics lecture</b><small>11:00 to 12:15</small></div><span class="take"><svg class="brand-mark"><use href="#gem"/></svg>Take notes</span></div>
+  </div>
+</section>
+<!-- The statement. Launch day swaps this block for the slogan (tools/launch/slogan.py). -->
+<section class="block" id="statement" aria-labelledby="statement-h">
+      <h2 class="stmt" id="statement-h"><span>Most AI planners</span><span>rent your data.</span><span class="it">Quado doesn't.</span></h2>
+      <p>Cloud planners keep your life on their servers and send what you type to an AI somewhere else. Quado does all of it on the device in your hand. Sync your devices through us and everything is sealed before it leaves, so there is nothing we can read.</p>
+    </section>
+
+<!-- 6. Privacy: the night band -->
+<section class="night" id="privacy" aria-labelledby="pr-h">
+  <div class="split">
+    <div>
+      <p class="eyebrow reveal">Privacy</p>
+      <h2 id="pr-h" class="h2 reveal">The planner that thinks with you,<br><em>not about you.</em></h2>
+      <ul class="facts reveal">
+        <li><b>Stays on your device.</b> Tasks, notes, files, your voice and everything you ask Quado.</li>
+        <li><b>Sealed when it syncs.</b> Link your phone and computer and the file is locked on your devices before it leaves. We hold a box we cannot open.</li>
+        <li><b>Paid for by plans, not by you.</b> Subscriptions keep the lights on, so we have no reason to want your data.</li>
+        <li><b>Out in the open.</b> Quado's source is available under the FSL, so anyone can check what it does.</li>
+      </ul>
+      <p class="fine reveal"><a href="/privacy">Read the privacy policy</a></p>
+    </div>
+    <div class="rtrack"><figure class="receipt" id="receipt" aria-label="What Quado sends us: nothing">
+      <figcaption>What Quado sends us<small>every day, for every user</small></figcaption>
+      <p><span>Your tasks</span><b>0 B</b></p><p><span>Your notes</span><b>0 B</b></p><p><span>Your calendar</span><b>0 B</b></p><p><span>Your files and PDFs</span><b>0 B</b></p><p><span>Your voice notes</span><b>0 B</b></p><p><span>What you ask Quado</span><b>0 B</b></p><p><span>Your contacts</span><b>0 B</b></p><p><span>Your photos</span><b>0 B</b></p><p><span>Where you are</span><b>0 B</b></p><p><span>What you search for</span><b>0 B</b></p><p><span>How you type</span><b>0 B</b></p><p><span>Your habits</span><b>0 B</b></p><p><span>How you use the app</span><b>0 B</b></p><p><span>Crash reports</span><b>0 B</b></p><p><span>An advertising ID</span><b>0 B</b></p>
+      <p class="total"><span>Total</span><b>0 B</b></p>
+      <small class="foot">no sign up · no ads · no tracking</small>
+      <span class="stamp" aria-hidden="true">NOTHING</span>
+    </figure></div>
+  </div>
+  <div class="compare reveal">
+    <table>
+      <caption class="sr">Quado compared with most cloud AI planners</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Quado</th><th scope="col">Most cloud AI planners</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where the AI thinks</th><td class="yes">On your device</td><td>On their servers</td></tr>
+        <tr><th scope="row">Sign up needed</th><td class="yes">Never</td><td>Always</td></tr>
+        <tr><th scope="row">Works with no internet</th><td class="yes">Everything</td><td>Usually not the AI</td></tr>
+        <tr><th scope="row">Tells you what to do first</th><td class="yes">The four box matrix</td><td>Usually a long list</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">“Most cloud AI planners” describes how common account based planning apps work today: your data is stored on the company's servers and AI features run there. Check any app's privacy policy for the details.</p>
+  </div>
+</section>
+
+<!-- 7. Platforms -->
+<section class="block center" id="download" aria-labelledby="dl-h">
+  <p class="eyebrow reveal">Download</p>
+  <h2 id="dl-h" class="h2 reveal">Same Quado.<br><em>Every screen you use.</em></h2>
+  <p class="sub reveal">One key covers all of them. Link your devices with a QR code, no sign in.</p>
+  <div class="platforms">
+    <a class="plat reveal js-dl" data-dl="windows" href="#download"><svg class="os"><use href="#os-windows"/></svg><b>Windows</b><span>Windows 10 and 11, 64 bit</span><small>Download</small></a>
+    <a class="plat reveal js-dl" data-dl="mac" href="#download"><svg class="os"><use href="#os-mac"/></svg><b>Mac</b><span>Apple silicon and Intel Macs</span><small>Download</small></a>
+    <a class="plat reveal js-dl" data-dl="linux" href="#download"><svg class="os"><use href="#os-linux"/></svg><b>Linux</b><span>64 bit, rpm packages for Fedora and openSUSE</span><small>Download</small></a>
+    <a class="plat reveal js-dl" data-dl="android" href="#download"><svg class="os"><use href="#os-android"/></svg><b>Android</b><span>Android 8 or newer</span><small>Download</small></a>
+    <a class="plat reveal js-dl" data-dl="browser" href="#download"><svg class="os"><use href="#os-browser"/></svg><b>Your browser</b><span>Chrome, Brave, Edge and Arc. Works with Quado on your computer.</span><small>Add to browser</small></a>
+    <div class="plat later reveal"><svg class="os"><use href="#os-iphone"/></svg><b>iPhone</b><span>Coming after launch. One key will cover it too.</span><small>Later</small></div>
+  </div>
+</section>
+
+<!-- 7b. What paying adds: abilities, not room -->
+<section class="block" id="abilities" aria-labelledby="ab-h">
+  <p class="eyebrow reveal">Plus and Ultra</p>
+  <h2 id="ab-h" class="h2 reveal">Quado does the planning work.<br><em>Not just the list.</em></h2>
+  <p class="sub reveal">Every plan holds as much as you like. Paying adds what other planners leave to you: Quado reading your notes, remembering your meetings and fitting your week together, all on your own device.</p>
+  <div class="ab-grid">
+    <article class="ab reveal"><p class="ab-tier">Plus</p><h3>Promises, found for you</h3><p>Write “I’ll send Kim the deck by Friday” in a meeting note and Quado offers it as a task, due Friday. Nothing you said you’d do slips through.</p><p class="ab-eg"><span>I’ll send Kim the deck by Friday</span><b>Send Kim the deck · Fri</b></p></article>
+    <article class="ab reveal"><p class="ab-tier">Plus</p><h3>Meeting memory</h3><p>Five minutes before a meeting or class, Up next brings back what was left open last time, and your new notes start with it.</p><p class="ab-eg"><span>Up next · Standup in 5 min</span><b>Left open: Book the room and 1 more</b></p></article>
+    <article class="ab reveal"><p class="ab-tier">Plus</p><h3>Big tasks, made small</h3><p>A task too big to start becomes a few steps you can actually do, each one ticked off on its own.</p><p class="ab-eg"><span>Write the history essay</span><b>Outline · Sources · First draft · Edit</b></p></article>
+    <article class="ab reveal"><p class="ab-tier">Plus</p><h3>Your real pace</h3><p>Quado learns how long your tasks really take against what you planned, from your own focus time, and says so when you plan the next one.</p><p class="ab-eg"><span>Write the report · 1 hour</span><b>Writing usually takes you 1.5 times as long</b></p></article>
+    <article class="ab reveal"><p class="ab-tier ul">Ultra</p><h3>Plan my day</h3><p>Quado fits your open tasks into the free time around your events, most important first, and plans again when a meeting moves.</p><p class="ab-eg"><span>Plan my day</span><b>9:00 Essay · 11:30 Reply to Kim · 2:00 Gym</b></p></article>
+    <article class="ab reveal"><p class="ab-tier ul">Ultra</p><h3>Deadlines, worked back</h3><p>Due in two weeks? Quado spreads the steps over the days with room and moves them again if one slips.</p><p class="ab-eg"><span>Essay due Dec 18</span><b>Outline Tue · Draft Thu · Edit Mon</b></p></article>
+    <article class="ab reveal"><p class="ab-tier ul">Ultra</p><h3>An honest week</h3><p>Other planners accept everything. Quado tells you when a day is already full and offers the nearest day with room.</p><p class="ab-eg"><span>Dentist Thursday at 4</span><b>Thursday is full. Friday has room.</b></p></article>
+    <article class="ab reveal"><p class="ab-tier ul">Ultra</p><h3>Goals that steer the week</h3><p>Set goals from the year down to the week on any plan. On Ultra your Brief notices when nothing this week moves one, and Plan my day puts goal tasks first.</p><p class="ab-eg"><span>Brief me</span><b>Nothing this week moves “Ship portfolio”</b></p></article>
+  </div>
+</section>
+
+<!-- 8. Pricing -->
+<section class="block center" id="plans" aria-labelledby="pl-h">
+  <p class="eyebrow reveal">Pricing</p>
+  <h2 id="pl-h" class="h2 reveal">Free to start.<br><em>Pay when it earns it.</em></h2>
+  <p class="sub reveal">Free is the whole planner, and it syncs your phone and your computer. Plus is $6 and Ultra $9 a month in app stores. Here they are $5 and $7, because no store takes a cut.</p>
+  <div class="bill reveal" role="group" aria-label="Billing period">
+    <span class="knob" id="knob" aria-hidden="true"></span>
+    <button type="button" id="bill-month" aria-pressed="true">Monthly</button>
+    <button type="button" id="bill-year" aria-pressed="false">Yearly <small>save 33%</small></button>
+  </div>
+  <div class="tiers">
+    <article class="tier reveal">
+      <h3>Free</h3>
+      <p class="price"><b>$0</b><span>free for good</span></p>
+      <ul><li>The matrix, calendar and to do list</li><li>Notes, checklists, folders and search</li><li>Quado, working on your device</li><li>Voice notes Quado titles and sums up</li><li>No limit on tasks, events and notes</li><li>Your calendar connected, with Up next before meetings</li><li>Reminders, widgets, backups, everyday PDF tools</li><li>Sync your phone and your computer, sealed</li></ul>
+      <a class="btn btn-line js-get-plan" href="#download">Download free</a>
+    </article>
+    <article class="tier pick reveal">
+      <p class="tag">Our pick</p>
+      <h3>Plus</h3>
+      <p class="price" data-month="$5" data-year="$40" data-mper="/ month" data-yper="/ year"><b>$5</b><span>/ month</span></p>
+      <p class="store" data-month="In app stores $6 a month" data-year="In app stores $48 a year">In app stores $6 a month</p>
+      <ul><li>Promises found in your notes, turned into tasks</li><li>Meeting memory, and meeting and lecture notes that write themselves up</li><li>Big tasks broken into steps</li><li>Every calendar, the app lock and locked notes</li><li>Every PDF tool, the scanner, sync on up to 5 devices</li><li>Your real pace, learned from your focus time</li><li>Every typeface, encrypted backups</li></ul>
+      <a class="btn btn-ink" data-buy="plus" href="#plans">Get Plus <small></small></a>
+    </article>
+    <article class="tier reveal">
+      <h3>Ultra</h3>
+      <p class="price" data-month="$7" data-year="$56" data-mper="/ month" data-yper="/ year"><b>$7</b><span>/ month</span></p>
+      <p class="store" data-month="In app stores $9 a month" data-year="In app stores $72 a year">In app stores $9 a month</p>
+      <ul><li>Everything in Plus, free for 14 days</li><li>Plan my day: tasks fitted around your events</li><li>Deadlines worked back into steps</li><li>A week check that says when a day is full</li><li>Goals in your Brief and plans, and a focus buddy</li><li>Brain dump, the vault, lock screen widgets</li><li>Sync on up to 10 devices, or a server you own</li></ul>
+      <a class="btn btn-line" data-buy="ultra" href="#plans">Get Ultra <small></small></a>
+    </article>
+  </div>
+  <p class="fine reveal">Students get 40% off a year: verify with your school email in the app. Cancel any time. No hidden fees. The price you see is the price you pay, plus sales tax where it applies.</p>
+</section>
+
+<!-- 9. FAQ -->
+<section class="block narrow" id="faq" aria-labelledby="faq-h">
+  <p class="eyebrow reveal">FAQ</p>
+  <h2 id="faq-h" class="h2 reveal">Fair questions.</h2>
+  <div class="faq-list">
+    <details class="reveal"><summary>Does Quado need the internet?</summary><p>No. The planner and the assistant both work with no connection at all. The only things that ever go online are the ones you turn on yourself, like syncing your devices.</p></details>
+    <details class="reveal"><summary>Is my data used to train AI?</summary><p>No. Quado's assistant runs on your phone or computer and nothing you write or say is sent to us, so there is nothing to train on. We could not read it if we wanted to.</p></details>
+    <details class="reveal"><summary>How does a plan reach my devices?</summary><p>Buying here gets you a key on the spot and by email. Type it into Quado once, in Settings, Plan, and your plan follows every device you link. No sign up and no password. Renewals send the next key by themselves.</p></details>
+    <details class="reveal"><summary>What if I fall behind?</summary><p>Quado never shows a red overdue count. Once a day it asks whether to carry what's still open over to today. On a rough day, say “take it easy today”: your Brief keeps to three things and habit streaks pause instead of breaking.</p></details>
+    <details class="reveal"><summary>Does Free have a limit?</summary><p>No. Free holds as many tasks, events and notes as you like, for good. Plus and Ultra add abilities, not room: promises found in your notes, meeting memory, steps, plan my day and more.</p></details>
+    <details class="reveal"><summary>Does it work on iPhone?</summary><p>Not yet. Quado comes to iPhone after launch, and the key you buy now will cover it.</p></details>
+    <details class="reveal"><summary>Is Quado open source?</summary><p>Quado is source available under the Functional Source License: anyone can read the code and check what it does, and each release becomes Apache 2.0 two years after it ships.</p></details>
+    <details class="reveal"><summary>Can I cancel any time?</summary><p>Yes. Your key keeps working to the end of the month or year you paid for, and nothing you made is deleted.</p></details>
+    <details class="reveal"><summary>Who makes Quado?</summary><p>Dubsar LLC, a small software company. Questions, ideas or problems go to <a href="mailto:ask@quadoai.com">ask@quadoai.com</a>, and a person reads every one.</p></details>
+  </div>
+</section>
+
+<section class="g-final" aria-labelledby="fin-h">
+  <div class="g-final-art" aria-hidden="true"></div>
+  <div class="g-final-card reveal">
+    <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="fin-h" class="serif-l">Open weight open core<br>open mind</h2>
+    <p>The model Quado runs is published, the code is source available, and it plans with you, never about you. Free to start.</p>
+    <div class="cta"><a class="btn btn-ink js-get" href="#download"><span class="js-get-label">Download for free</span><span aria-hidden="true">↓</span></a><a class="btn btn-line" href="#plans">View pricing</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="g-foot">
+  <div class="cols">
+    <div><h4>Quado</h4><a href="#features">Features</a><a href="#day">How it works</a><a href="#assistant">Ask Quado</a><a href="#trysec">Try it</a></div>
+    <div><h4>Product</h4><a href="#plans">Pricing</a><a href="#download">Download</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+    <div><h4>Company</h4><a href="https://dubsarllc.com">Dubsar LLC</a><a href="mailto:ask@quadoai.com">Contact</a></div>
+    <div><h4>Legal</h4><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></div>
+    <div><h4>Follow</h4><a rel="me" href="https://x.com/QuadoAI">X</a><a rel="me" href="https://bsky.app/profile/quadoai.com">Bluesky</a><a rel="me" href="https://www.youtube.com/@quadoai">YouTube</a><a rel="me" href="https://www.reddit.com/user/quadoai">Reddit</a><a rel="me" href="https://github.com/quadoai">GitHub</a></div>
+  </div>
+  <p class="copy">© 2026 Dubsar LLC</p>
+  <div class="wordmark" aria-hidden="true"><svg class="wm-gem" viewBox="0 0 64 64"><use href="#gem"/></svg><span>Quado</span></div>
+</footer>
+<span class="line" aria-hidden="true"></span>
+
+<script src="/lenis.min.js" defer></script>
+<script src="/site.js" defer></script>
+<script src="/ask.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f86f817a7e314a5f9d327c1ba7870103"}'></script>
+</body>
+</html>

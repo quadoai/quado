@@ -1,0 +1,86 @@
+// Quado's builds on Jenkins: one run makes every installer, each on its own machine, picked by label:
+//   linux    this PC (Jenkins' own node): the Linux .rpm, and the Android APK and bundle
+//   windows  the Windows 11 VM in GNOME Boxes, connected as an inbound agent: the .msi
+//   mac      the macOS VM, connected over SSH: the .dmg, and the iOS app (sent to TestFlight)
+// scripts/build-all.sh starts a run with only the machines that are connected ticked, so a run
+// never waits for a VM that isn't open. See docs/workflow.md for setting it all up.
+// beforeAgent matters: without it Jenkins asks for a stage's machine before it reads `when`, so an
+// unticked stage would still wait for its VM.
+pipeline {
+    agent none
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '15', artifactNumToKeepStr: '5'))
+        timeout(time: 120, unit: 'MINUTES')
+    }
+    parameters {
+        booleanParam(name: 'LINUX', defaultValue: true, description: 'Linux .rpm on this PC')
+        booleanParam(name: 'ANDROID', defaultValue: false, description: 'Android APK and bundle on this PC (needs the model files beside the repo)')
+        booleanParam(name: 'WINDOWS', defaultValue: false, description: 'Windows .msi on the Windows VM (label windows)')
+        booleanParam(name: 'MAC', defaultValue: false, description: 'macOS .dmg on the macOS VM (label mac)')
+        booleanParam(name: 'IOS', defaultValue: false, description: 'iOS app on the macOS VM (label mac), uploaded to TestFlight')
+    }
+    environment {
+        QUADRANT_DESKTOP_ONLY = '1'
+    }
+    stages {
+        stage('Build') {
+            parallel {
+                stage('Linux') {
+                    when { beforeAgent true
+                           expression { params.LINUX } }
+                    agent { label 'linux' }
+                    steps {
+                        sh './gradlew --no-daemon :desktopApp:packageRpm'
+                        archiveArtifacts artifacts: 'desktopApp/build/compose/binaries/main/rpm/*.rpm', fingerprint: true
+                    }
+                }
+                stage('Android') {
+                    when { beforeAgent true
+                           expression { params.ANDROID } }
+                    agent { label 'linux' }
+                    environment { QUADRANT_DESKTOP_ONLY = '' }
+                    steps {
+                        // Builds the bundle and the universal APK (signed with this PC's key); a phone or
+                        // emulator that isn't connected is skipped.
+                        sh 'scripts/ship.sh --no-launch'
+                        sh '''ver=$(scripts/version.sh)
+                              mkdir -p out && cp ~/Downloads/Quado-$ver.apk ~/Downloads/Quado-$ver.aab out/'''
+                        archiveArtifacts artifacts: 'out/*', fingerprint: true, allowEmptyArchive: true
+                    }
+                }
+                stage('Windows') {
+                    when { beforeAgent true
+                           expression { params.WINDOWS } }
+                    agent { label 'windows' }
+                    steps {
+                        bat 'gradlew.bat --no-daemon :desktopApp:packageMsi'
+                        archiveArtifacts artifacts: 'desktopApp/build/compose/binaries/main/msi/*.msi', fingerprint: true
+                    }
+                }
+                stage('macOS') {
+                    when { beforeAgent true
+                           expression { params.MAC } }
+                    agent { label 'mac' }
+                    steps {
+                        // Signed and notarized when ~/.quado/mac.env on the Mac holds the Developer ID
+                        // settings; unsigned (for testing) otherwise.
+                        sh 'scripts/build-mac.sh'
+                        archiveArtifacts artifacts: 'desktopApp/build/compose/binaries/main*/dmg/*.dmg', fingerprint: true
+                    }
+                }
+                stage('iOS') {
+                    when { beforeAgent true
+                           expression { params.IOS } }
+                    agent { label 'mac' }
+                    steps {
+                        // Archives the iPhone app and uploads it to TestFlight with the App Store Connect
+                        // key in ~/.quado/ios.env on the Mac.
+                        sh 'scripts/build-ios.sh'
+                        archiveArtifacts artifacts: 'build/ios/out/*.ipa', fingerprint: true, allowEmptyArchive: true
+                    }
+                }
+            }
+        }
+    }
+}

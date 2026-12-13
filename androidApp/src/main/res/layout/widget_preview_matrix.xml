@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Picker preview for the Matrix widget: a static twin of MatrixWidget.kt at 2x2.
+  RemoteViews only: LinearLayout / FrameLayout / TextView — no plain View, it won't inflate.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_preview_card"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EISENHOWER MATRIX"
+                android:textColor="#8FA7A8"
+                android:textSize="7sp"
+                android:fontFamily="@font/quadrant_regular" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quado"
+                android:textColor="#F6F3EC"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/quadrant_bold" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_preview_pill"
+            android:paddingStart="7dp"
+            android:paddingEnd="7dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="0 open"
+            android:textColor="#AEC2C3"
+            android:textSize="8sp"
+            android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="7dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="0dp"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="5dp"
+            android:orientation="vertical"
+            android:background="@drawable/widget_preview_tile_do"
+            android:padding="7dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <FrameLayout
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/widget_preview_dot_do" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:text="Do first"
+                    android:textColor="#F6F3EC"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:fontFamily="@font/quadrant_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#F99377"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/quadrant_bold" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Clear"
+                android:textColor="#8FA7A8"
+                android:textSize="9sp"
+                android:fontFamily="@font/quadrant_regular" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="0dp"
+            android:orientation="vertical"
+            android:background="@drawable/widget_preview_tile_schedule"
+            android:padding="7dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <FrameLayout
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/widget_preview_dot_schedule" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:text="Schedule"
+                    android:textColor="#F6F3EC"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:fontFamily="@font/quadrant_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#4BC6D9"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/quadrant_bold" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Clear"
+                android:textColor="#8FA7A8"
+                android:textSize="9sp"
+                android:fontFamily="@font/quadrant_regular" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="5dp"
+            android:orientation="vertical"
+            android:background="@drawable/widget_preview_tile_delegate"
+            android:padding="7dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <FrameLayout
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/widget_preview_dot_delegate" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:text="Delegate"
+                    android:textColor="#F6F3EC"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:fontFamily="@font/quadrant_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#FFCD9F"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/quadrant_bold" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Clear"
+                android:textColor="#8FA7A8"
+                android:textSize="9sp"
+                android:fontFamily="@font/quadrant_regular" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="0dp"
+            android:orientation="vertical"
+            android:background="@drawable/widget_preview_tile_eliminate"
+            android:padding="7dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <FrameLayout
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/widget_preview_dot_eliminate" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    android:text="Eliminate"
+                    android:textColor="#F6F3EC"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:maxLines="1"
+                    android:fontFamily="@font/quadrant_bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#C6DFEC"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/quadrant_bold" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Clear"
+                android:textColor="#8FA7A8"
+                android:textSize="9sp"
+                android:fontFamily="@font/quadrant_regular" />
+        </LinearLayout>
+    </LinearLayout>
+        </LinearLayout>
+        <FrameLayout
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:background="@drawable/widget_preview_card">
+            <TextView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:background="@drawable/widget_preview_accent_pill"
+                android:text="+"
+                android:textColor="#00292B"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/quadrant_bold" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

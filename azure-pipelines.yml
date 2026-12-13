@@ -1,0 +1,47 @@
+# Desktop installers on Azure Pipelines (7.3.1). The repo stays private: Azure lends a Windows
+# machine and a Mac to private projects on its free tier (one job at a time, 1,800 minutes a
+# month once the free grant is approved), which is what GitHub did while the repo was public.
+# A .msi has to be built on Windows and a .dmg on macOS; Linux is built here too for one place.
+#
+# Runs on a v* tag and by hand from Azure DevOps. The installers are kept as the run's artifacts.
+
+trigger:
+  branches:
+    exclude: ["*"]
+  tags:
+    include: ["v*"]
+pr: none
+
+strategy:
+  matrix:
+    windows:
+      image: windows-latest
+      task: packageMsi
+      out: desktopApp/build/compose/binaries/main/msi
+    macos:
+      image: macOS-latest
+      task: packageDmg
+      out: desktopApp/build/compose/binaries/main/dmg
+    linux:
+      image: ubuntu-latest
+      task: packageDeb
+      out: desktopApp/build/compose/binaries/main/deb
+  maxParallel: 1
+
+pool:
+  vmImage: $(image)
+
+steps:
+  # Java 17 is already on every hosted machine; the Mac ones are Apple silicon, hence the fallback.
+  # The desktop app doesn't need the Android SDK; QUADRANT_DESKTOP_ONLY keeps the Android module out.
+  - bash: |
+      export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME_17_arm64:-$JAVA_HOME}}"
+      ./gradlew :desktopApp:$(task) --no-daemon
+    displayName: Build the installer
+    env:
+      QUADRANT_DESKTOP_ONLY: "1"
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: $(out)
+      artifact: quado-$(System.JobName)

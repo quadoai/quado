@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Quado",
+  "short_name": "Quado",
+  "version": "1.2.1",
+  "description": "Add tasks, events and notes to Quado from any page. Talks only to Quado on your own computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo7x+0dfeef+zyla+ixRhLeuf8xlN8HugA9vYPw90WNCGb8b0/mY15wjFwZsSbsGWIe6oiKQ1rg1H0fe0fJ3sAtUF9E5EMUilh+AsvdbhQHpeU8/OzCiejDq3xz54r7ZHg4ltuPKqKV+6UAC48OtPDbQ7oZpM4imY7WGqPSwugohee4FvfgypKub+nbPbWqu3NLoxbvOZ6y9TpTTURtDSqZ5ro4gp3+5hiLO24zku0OTktbFyJV2adiB3UoaP6SqPfrKtybVOY3yfl4k3/pa0oMDYKGduhxFIO9/cfhf8lFgOkUE7mmHPSz4rj0AAdXeajyiOYdzbXCIYXjQXLnARPwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Add to Quado",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "storage",
+    "notifications",
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "alarms"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open Quado"
+    },
+    "add-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Add the selected words to Quado"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "homepage_url": "https://quadoai.com",
+  "optional_permissions": [
+    "tabs"
+  ]
+}

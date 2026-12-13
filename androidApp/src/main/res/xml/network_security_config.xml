@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 7.6.10: WiFi sync talks to the other device by its address on the home network (http://192.168…),
+     and a home WebDAV server is often plain http too. What travels is sealed with the sync passcode
+     (AES-GCM) before it leaves, so plain http here carries nothing readable. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

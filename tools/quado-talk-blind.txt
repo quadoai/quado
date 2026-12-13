@@ -1,0 +1,240 @@
+# Blind batch: written fresh, scored before any fixing (see tools/quado-talk.kt).
+
+== b1 bump to the afternoon
+> Vet appointment for Biscuit on Thursday at 11am
+? \+event
+> bump it to 3
+? ~event .*time 11:00→15:00
+! \+
+
+== b2 change the reminder
+> Flight to Denver Friday at 6am, remind me 2 hours before
+? \+event .*rem=120
+> change the reminder to 3 hours
+? ~event .*rem 120→180
+! \+
+
+== b3 rename the event
+> Catch up with Rob next Tuesday at 5pm
+? \+event
+> rename it to Drinks with Rob
+? ~event .*title .*→Drinks with Rob
+! \+
+
+== b4 actually Thursday
+> Book club Wednesday at 7pm
+? \+event "Book club" {wed} 19:00
+> actually it's Thursday
+? ~event "Book club": date {wed}→{thu}
+! \+
+
+== b5 shorten
+> Lecture on Monday from 9 to 11am
+? \+event
+> it's only an hour
+? ~event .*len 120→60
+! \+
+
+== b6 all day
+> Mum's birthday on the 20th
+? \+(event|task)
+> make it all day
+? ~event .*allday false→true|already all day
+! \+task
+
+== b7 delete what I just made
+> Pick up Alex from the airport Sunday at 4pm
+? \+(task|event)
+> cancel that
+? -(task|event)
+! \+
+
+== b8 not today
+> Laundry today
+? \+task "Laundry"
+> no, tomorrow
+? ~task "Laundry": due {today}→{+1}
+! \+
+
+== b9 tick off the step
+> Plan the party with steps guest list, cake and music
+? \+task "Plan the party"
+> done with the cake
+? ~task "Plan the party": steps .*xCake
+! \+
+
+== b10 move from to-do list into do first
+> move buy milk to do first
+? ~task "Buy milk": box todo→do
+! \+
+
+== b11 what's next
+> what's next on my calendar?
+? reply:.*(Lunch with Sam|Gym|Team meeting)
+! \+
+
+== b12 how many notes
+> how many notes do I have?
+? reply:.*3
+! \+
+
+== b13 ask about lunch then cancel it
+> what time is lunch today?
+? reply:.*1
+> cancel it
+? -event "Lunch with Sam"
+! \+
+
+== b14 grocery add with apostrophe
+> put oat milk on the groceries list
+? ~note "Groceries": body.*[Oo]at milk
+! \+task
+
+== b15 untick
+> untick bread on my groceries
+? ~note "Groceries": body.*\[ \] Bread
+! \+
+
+== b16 is it on the list
+> is bread on the groceries list?
+? reply:.*Yes
+! \+
+
+== b17 when's my next gym session
+> when's my next gym session?
+? reply:.*7
+! \+
+
+== b18 I sent the essay
+> I submitted the essay
+? ✓task "Hand in the essay"
+! \+
+
+== b19 called the bank is not a task I have
+> I called the bank
+! \+task
+! ✓task "Call mom"
+
+== b20 sort the groceries
+> sort my groceries list
+? ~note "Groceries"
+! \+
+
+== b21 make the dentist recurring
+> make the dentist every 6 months
+! \+
+? ~event "Dentist"|reply:
+
+== b22 remind me about the flights
+> remind me about the flights the day before
+? ~task "Book flights to Denver": rem .*→1440
+! \+
+
+== b23 move it to the weekend
+> Clean the fridge
+? \+task "Clean the fridge"
+> do it this weekend
+? ~task "Clean the fridge": due .*→{sat}
+! \+
+
+== b24 colour
+> Gym Tuesday at 6pm
+? \+event "Gym" {tue} 18:00
+> make it green
+? ~event "Gym": color .*(green|sage)
+! \+
+
+== b25 note then pin it
+> note: books to read, Dune, Piranesi
+? \+note
+> pin it
+? ~note .*pinned false→true
+! \+task
+
+== b26 note: replace a line
+> replace eggs with free range eggs in my groceries
+? ~note "Groceries": body.*[Ff]ree range eggs
+! \+
+
+== b27 what did I just add
+> Yoga Thursday at 6pm
+? \+event "Yoga"
+> what time is it at?
+? reply:.*6
+! \+
+
+== b28 two in one go then remove one
+> Call the vet and buy dog food
+? \+task "Call the vet"
+? \+task "Buy dog food"
+> delete the dog food one
+? -task "Buy dog food"
+! -task "Call the vet"
+
+== b29 thanks keep editing reminder
+> Haircut Saturday at 10am
+? \+event "Haircut"
+> cheers
+> remind me the night before
+? ~event "Haircut": rem .*→1440
+! \+
+
+== b30 typo correction
+> Dentist on Thrusday at 2pm
+? \+event "Dentist" {thu} 14:00
+> no 3pm
+? ~event "Dentist": .*time 14:00→15:00
+! \+
+
+== b31 question the app mid-stream
+> Meeting with Lee Monday at 10
+? \+event "Meeting with Lee"
+> how do I change the theme?
+? reply:.*(theme|Theme|Look)
+> move it to 11
+? ~event "Meeting with Lee": .*time 10:00→11:00
+
+== b32 outside: order flowers for me
+> could you order flowers for my mom?
+? reply:.*can't
+! \+event
+
+== b33 outside: book a ride
+> get me an uber to the airport
+? reply:.*can't
+! \+event
+
+== b34 stays a chore: order a new passport
+> order a new passport
+? \+task "Order a new passport"
+
+== b35 joke
+> tell me something funny
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+
+== b36 what's my name
+> what's my name?
+? reply:.*Sam
+! Apologies
+
+== b37 schedule question then make
+> am I free on Sunday?
+? reply:
+> great, add brunch with Kim at 11 then
+? \+event "Brunch with Kim" {sun} 11:00
+
+== b38 overdue then push
+> what's overdue?
+? reply:
+> push the essay to tomorrow
+? ~task "Hand in the essay": due {+2}→{+1}
+! \+
+
+== b39 delete a note by name
+> delete the essay outline note
+? -note "Essay outline"
+! -task
+
+== b40 add a reminder to a task without date
+> remind me to call mom on Sunday
+? ~task "Call mom": due .*→{sun}|\+task "Call mom"

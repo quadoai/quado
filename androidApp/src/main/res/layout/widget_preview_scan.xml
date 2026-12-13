@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Quick scan widget at 2x1. RemoteViews only: no plain View. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_preview_card"
+    android:padding="10dp">
+    <FrameLayout android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/widget_preview_accent_pill">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center" android:src="@drawable/ic_tile_scan" android:tint="#00292B" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quick scan" android:textColor="#E8EAED" android:textSize="13sp" android:textStyle="bold" android:maxLines="1"
+            android:fontFamily="@font/quadrant_bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Camera to PDF" android:textColor="#8FA7A8" android:textSize="11sp" android:maxLines="1"
+            android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+</LinearLayout>

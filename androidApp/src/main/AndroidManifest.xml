@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Local reminders only. Still no INTERNET permission. -->
+    <!-- Speaking to Quado. The recognition runs on the phone; the app still has no
+         network permission at all. -->
+    <!--
+        Only for syncing, and only to the address the person types in themselves. Quado has
+        no service of its own to call: with sync switched off (the default) nothing here is
+        ever used, and Quado's model has always run on the phone regardless.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Only for scanning a link code inside the app, asked on that tap (2026-11-28). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Connected calendars (7.19.0): read only, asked only when the person switches it on. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- No location permission at all: places on tasks and events are words the person types. -->
+    <!-- Pulled in transitively by ML Kit's logging transport; we don't want it. -->
+
+    <!-- Lets Quado see a speech recognition app the person installed (on GrapheneOS and other
+         phones without Google's, there is none until they add one). Android 11+ hides it otherwise. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Quadrant">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:theme="@style/Theme.Quadrant">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Linking a device by QR (7.9): the phone's own camera opens the code, so Quado
+                 needs no camera permission. quadoai.com/.well-known/assetlinks.json verifies it;
+                 quado://link is the website's fallback button. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="quadoai.com" android:pathPrefix="/link" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="quado" android:host="link" />
+            </intent-filter>
+            <!-- Calendar files: an invite in an email, an .ics in Files. Quado opens on the
+                 calendar and brings it in (7.1.0). -->
+            <intent-filter android:label="Add to Quado">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/calendar" />
+                <data android:mimeType="text/x-vcalendar" />
+                <data android:mimeType="application/ics" />
+                <data android:mimeType="application/x-ics" />
+            </intent-filter>
+            <intent-filter android:label="Add to Quado">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/calendar" />
+                <data android:mimeType="text/x-vcalendar" />
+                <data android:mimeType="application/ics" />
+            </intent-filter>
+            <!-- Long press shortcuts on the icon (7.2.0). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Text shared from any app: saved as a note, or as tasks, over the app it came from. -->
+        <activity
+            android:name=".ShareInActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Quado"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- Widget dialogs: drawn over the home screen, never in recents. Their own task (taskAffinity ""), so
+             opening one from a tile or widget never clears the app's own task (review, 7.5.1). -->
+        <activity
+            android:name=".widget.QuickAddActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+        <activity
+            android:name=".widget.QuickAddEventActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+        <activity
+            android:name=".widget.QuickAssistActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+        <!-- "Add to Quado" in every app's text selection menu (2026-11-28): the selected words open
+             Quado's sheet over that app, which acts on them at once, with an Undo. -->
+        <activity
+            android:name=".widget.AddToQuadoActivity"
+            android:exported="true"
+            android:label="Add to Quado"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- Quick capture (7.2.0): one line saved without opening the app, over the lock screen too.
+             Exported for the icon's shortcuts; it only ever writes, and shows nothing already saved. -->
+        <activity
+            android:name=".widget.QuickCaptureActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:windowSoftInputMode="adjustResize|stateVisible"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+        <!-- Quick scan (7.5.0): the camera at once, the PDF into Files. Exported for the icon's shortcut. -->
+        <activity
+            android:name=".widget.QuickScanActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+        <activity
+            android:name=".widget.QuickNoteActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Quadrant.Overlay" />
+
+        <!-- Reminders -->
+        <receiver android:name=".notify.ReminderReceiver" android:exported="false" />
+        <receiver android:name=".notify.BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Today as a timeline (7.2.0) -->
+        <receiver
+            android:name=".widget.TodayWidgetReceiver"
+            android:exported="true"
+            android:label="@string/today_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_widget_info" />
+        </receiver>
+
+        <!-- Quick capture bar (7.2.0) -->
+        <receiver
+            android:name=".widget.CaptureWidgetReceiver"
+            android:exported="true"
+            android:label="@string/capture_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capture_widget_info" />
+        </receiver>
+
+        <!-- Quick scan widget (7.5.0) -->
+        <receiver
+            android:name=".widget.ScanWidgetReceiver"
+            android:exported="true"
+            android:label="@string/scan_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/scan_widget_info" />
+        </receiver>
+
+        <!-- To-do list widget -->
+        <receiver
+            android:name=".widget.TodoWidgetReceiver"
+            android:exported="true"
+            android:label="@string/todo_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/todo_widget_info" />
+        </receiver>
+
+        <!-- Matrix home screen widget -->
+        <receiver
+            android:name=".widget.MatrixWidgetReceiver"
+            android:exported="true"
+            android:label="@string/matrix_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/matrix_widget_info" />
+        </receiver>
+
+        <!-- Calendar home screen widget -->
+        <receiver
+            android:name=".widget.CalendarWidgetReceiver"
+            android:exported="true"
+            android:label="@string/calendar_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/calendar_widget_info" />
+        </receiver>
+
+        <!-- Notes home screen widget -->
+        <receiver
+            android:name=".widget.NotesWidgetReceiver"
+            android:exported="true"
+            android:label="@string/notes_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/notes_widget_info" />
+        </receiver>
+
+        <!-- Assistant home screen widget -->
+        <receiver
+            android:name=".widget.AssistantWidgetReceiver"
+            android:exported="true"
+            android:label="@string/assistant_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/assistant_widget_info" />
+        </receiver>
+
+        <!-- Quick Settings tiles: the widgets' shortcuts, from the pull down shade (7.0.5). -->
+        <!-- Found for you (2026-11-29): reads notifications only after the person allows it in the
+             system's settings, and only on the phone. -->
+        <!-- Connected calendars: arms Up next again when the phone's calendars change (7.19.0). -->
+        <service
+            android:name="com.quadrant.app.calendar.CalendarChangeJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+        <service
+            android:name=".notify.FoundListener"
+            android:exported="true"
+            android:label="Quado: Found for you"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".widget.AskQuadoTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_q_quado"
+            android:label="Ask Quado"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".widget.ListenTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_q_listen"
+            android:label="Quado listens"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".widget.CaptureTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_q_capture"
+            android:label="Quick capture"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".widget.ScanTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_q_scan"
+            android:label="Quick scan"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Hands note attachments (PDFs, images) to other apps to open. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

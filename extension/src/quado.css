@@ -1,0 +1,44 @@
+/* Evergreen (2026-11-23), the same tokens as the apps and quadoai.com. */
+:root {
+  --bg: #f8f5ef; --paper: #fefcf9; --paper-2: #f0ece5; --rule: #ddd9d0;
+  --ink: #0a2021; --ink-soft: #2f4445; --muted: #4e6061;
+  --brand: #00696a; --cta: #ff7a45; --on-cta: #0a2021;
+  --do: #e0603f; --schedule: #1a93a8; --delegate: #c7772a; --eliminate: #6a8ba0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #00292b; --paper: #0c3638; --paper-2: #134446; --rule: #1f4a4c;
+    --ink: #f6f3ec; --ink-soft: #c4d4d5; --muted: #8fa7a8;
+    --brand: #65d2d2;
+    --do: #f99377; --schedule: #4bc6d9; --delegate: #ffcd9f; --eliminate: #c6dfec;
+    color-scheme: dark;
+  }
+}
+@font-face { font-family: "Quado"; src: url("fonts/quadrant-regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Quado"; src: url("fonts/quadrant-medium.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Quado"; src: url("fonts/quadrant-semibold.woff2") format("woff2"); font-weight: 600 700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 "Quado", system-ui, sans-serif; }
+/* The spruce emerald (icons/mark.svg, from tools/make-gem-logo.py), never the plain four square grid. */
+.mark { width: 20px; height: 20px; flex: none; display: block; }
+header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+header .grow { flex: 1; }
+.chip { border: 1px solid var(--rule); background: var(--paper); color: var(--ink-soft); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.chip:hover { border-color: var(--brand); color: var(--ink); }
+textarea { width: 100%; resize: none; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; min-height: 64px; outline: none; }
+textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
+.row { display: flex; gap: 8px; align-items: center; }
+.btn { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.cta { background: var(--cta); color: var(--on-cta); }
+.btn.cta:disabled { opacity: .5; cursor: default; }
+.btn.plain { background: transparent; color: var(--brand); padding: 8px 6px; }
+.said { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; color: var(--ink); }
+.said.warn { border-color: color-mix(in srgb, var(--do) 50%, var(--rule)); }
+.status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.on { background: var(--brand); }
+.hint { font-size: 12px; color: var(--muted); }
+kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--paper); }
+a { color: var(--brand); }
+.hidden { display: none !important; }

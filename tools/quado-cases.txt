@@ -1,0 +1,98 @@
+# Quado regression conversations: blocks separated by a blank line, one message per line,
+# \n inside a line is a newline within one message. Run with tools/quado-probe.kt (see header).
+
+I have class on tuesday for an hour and I have an appointment with the doctor on thursday for 2 hours, remind me 30 minutes before.
+10am
+2pm
+
+I have class on tuesday at 9am for an hour and I have an appointment with the doctor on thursday at 3pm for 2 hours, remind me 30 minutes before.
+I have class on tuesday for an hour and I have an appointment with the doctor on thursday for 2 hours, remind me 30 minutes before.
+
+Gym monday at 7am, dentist wednesday at 3pm for an hour, and buy milk
+
+Buy milk, call mom tomorrow, and finish the essay by friday
+
+Dentist Friday at 3pm
+Call mom tomorrow
+Lunch with Sam at noon on Saturday
+
+Study for the exam on Friday
+Submit the essay Monday
+remind me an hour before
+
+Team meeting Thursday 2pm
+Pick up dry cleaning
+Note: wifi password is hunter2
+
+I have a meeting at 10am tomorrow. Then lunch with Jo at 1. After that I need to email the report.
+
+Note: groceries - eggs, milk, bread. Also book flights for June
+Lunch with Sam and Jo at 1pm
+
+Meeting with Tom and Sarah tomorrow at 3
+
+Buy eggs, milk and bread
+
+Call mom and dad tonight
+
+Gym monday and thursday at 7am
+
+Read chapter 3 and 4 by Friday
+
+Clean the kitchen and the bathroom
+
+Pick up the kids and drop them at school at 8am
+
+Dentist
+Buy milk tomorrow
+
+Dentist tomorrow at 3pm
+Put it on the matrix too
+
+Coffee with Ana at 10 then finish the slides
+
+Cancel the dentist and add yoga saturday at 9am
+- Buy milk
+- Call the bank on Monday
+- Dinner with Leo friday at 7pm
+- Note: Leo likes sushi
+
+Every weekday I have standup at 9:30am, and on friday a retro at 4pm for an hour
+
+Pay rent on the 1st; renew passport by November; dentist next Tuesday at 11am
+
+Note: Ideas for the party: balloons, cake, playlist
+
+Remind me to take my meds at 8pm and to water the plants tomorrow morning
+
+Tomorrow I need to email Sarah, call the plumber and pick up groceries
+Pick up the kids and drop them at school at 8am
+
+Every weekday I have standup at 9:30am, and on friday a retro at 4pm for an hour
+
+Remind me to take my meds at 8pm and to water the plants tomorrow morning
+
+Tomorrow I need to email Sarah, call the plumber and pick up groceries
+
+- Buy milk\n- Call the bank on Monday\n- Dinner with Leo friday at 7pm\n- Note: Leo likes sushi
+
+Gym monday at 7am, dentist wednesday at 3pm for an hour, and buy milk
+
+Lunch with Sam at noon on Saturday
+
+Dentist tomorrow at 3pm
+Buy eggs and bread
+remind me 10 minutes before
+- Buy milk
+- Call the bank on Monday
+- Note: Leo likes sushi
+
+Book flights for June
+
+Plan the Lisbon trip, important but not urgent
+Ask Kim for the slides by Tuesday, urgent but not important
+Sort old photos, not urgent or important
+
+Study group Thursday 7 to 9pm
+My goal this quarter is to ship my portfolio
+Add a habit to read 20 pages every day

@@ -1,0 +1,110 @@
+name: Desktop builds
+
+# Three installers from one push. GitHub lends us a Windows machine and a Mac, which is the
+# only way to make their installers without owning either: the Compose packager embeds a
+# platform JVM, so a .msi has to be built on Windows and a .dmg on macOS.
+#
+# Runs on a tag (v1.2.3 → a release with all three files attached) and on demand from the
+# Actions tab. Public repositories pay nothing for any of it.
+
+# 7.3.1: the repo is private now, so these runs are billed and the account's billing stops them.
+# Kept for running by hand once that's sorted; tags build on Azure Pipelines (azure-pipelines.yml).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+            task: packageDeb
+            artifact: "desktopApp/build/compose/binaries/main/deb/*.deb"
+          - os: windows-latest
+            name: windows
+            task: packageMsi
+            artifact: "desktopApp/build/compose/binaries/main/msi/*.msi"
+          - os: macos-latest
+            name: macos
+            task: packageDmg
+            artifact: "desktopApp/build/compose/binaries/main/dmg/*.dmg"
+
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      # The desktop app does not need the Android SDK, and the Android module would want one.
+      # Building only :desktopApp keeps these machines out of that entirely.
+      - name: Build the installer
+        run: ./gradlew :desktopApp:${{ matrix.task }} --no-daemon
+        shell: bash
+        env:
+          QUADRANT_DESKTOP_ONLY: "1"
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: quado-${{ matrix.name }}
+          path: ${{ matrix.artifact }}
+          if-no-files-found: error
+
+      - name: Attach it to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact }}
+          draft: true
+          generate_release_notes: true
+
+  # The repository is private, so its release files are only downloadable by people signed
+  # in to it. Customers download from a small *public* repository that holds nothing but the
+  # installers and the Quadrant page (site/). Each tagged release copies the three installers
+  # there under fixed names, so the page can link to .../releases/latest/download/<name> and
+  # never needs editing when a version changes.
+  #
+  # Off until two things exist: a public repo named in the RELEASES_REPO variable (for
+  # example you/quado-releases), and a token that can write to it in the RELEASES_TOKEN secret.
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') && vars.RELEASES_REPO != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect the installers
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Give them names that never change
+        run: |
+          mkdir -p out
+          cp dist/quado-windows/*.msi out/Quado-Windows.msi
+          cp dist/quado-macos/*.dmg   out/Quado-macOS.dmg
+          cp dist/quado-linux/*.deb   out/Quado-Linux.deb
+          ls -la out
+
+      - name: Publish to the public releases repository
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" out/* \
+            --repo "${{ vars.RELEASES_REPO }}" \
+            --title "Quado ${TAG#v}" \
+            --notes "Quado ${TAG#v} for Windows, macOS (Apple silicon) and Linux." \
+            --latest

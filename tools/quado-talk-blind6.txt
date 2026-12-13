@@ -1,0 +1,130 @@
+# Sixth blind batch (2026-11-29, docs/quado-model-training.md 5.1): written after run 5 was scored and before run 6's
+# data was built, so nothing has been tuned on it. Model only shapes for Gate 2; labels from the teacher
+# (tools/quado-dataset.kt, source blind6), hand checked. The talk world (tools/quado-talk.kt).
+
+== b6 event with place
+> Pilates at the community centre Thursday 6:30pm
+== b6 event range
+> Client workshop Monday from 9 till 12
+== b6 event weekly
+> Spanish class every Tuesday evening at 7
+== b6 event all day
+> Company retreat all day on the 16th
+== b6 event with who
+> Drinks with Marco Friday at 8
+== b6 event lecture
+> Chemistry lecture tomorrow at 11
+== b6 event appointment no time
+> Optician appointment next Wednesday at 3:15
+== b6 event game
+> Basketball game Saturday 2pm at the arena
+== b6 task chore
+> Descale the kettle
+== b6 task with day
+> Post the birthday card by Thursday
+== b6 task remind
+> remind me to move the car before 8 tomorrow
+== b6 task need
+> I need to renew my library card this week
+== b6 task forget
+> don't let me forget the dry cleaning on Saturday
+== b6 task urgent
+> Pay the parking fine, it's urgent
+== b6 task email
+> Email Rosa the contract
+== b6 task order
+> Order a new phone charger
+== b6 note colon
+> note: the alarm code is 9031
+== b6 note called
+> make a note called Wedding playlist with Dancing Queen and Valerie
+== b6 note jot
+> jot this down: return policy is 30 days
+== b6 note list
+> make a list of groceries: rice, lentils, spinach
+== b6 done past
+> I paid the rent
+== b6 done flights
+> booked the Denver flights
+== b6 done statement
+> the essay's done
+== b6 done tick
+> tick off buy milk
+== b6 done finished
+> finished my taxes
+== b6 delete dentist
+> scrap the dentist appointment
+== b6 delete note
+> delete the trip ideas note
+== b6 delete task
+> remove call mom from my list
+== b6 delete event
+> cancel the team meeting
+== b6 move urgent
+> the taxes are top priority
+== b6 move eliminate
+> put buy milk in eliminate
+== b6 move delegate
+> delegate the flights
+== b6 move schedule
+> call mom isn't urgent
+== b6 resched event day
+> push the dentist to Monday
+== b6 resched event time
+> move lunch with Sam to 2:30
+== b6 resched task
+> move the essay to Wednesday
+== b6 resched statement
+> gym is now at 6pm
+== b6 resched later
+> push the team meeting back an hour
+== b6 question day
+> what's happening on Thursday?
+== b6 question free
+> am I busy Friday evening?
+== b6 question when
+> when's lunch with Sam?
+== b6 question left
+> what's still on my to do list?
+== b6 question note
+> what's in my essay outline?
+== b6 offtopic fact
+> what's the longest river in Africa?
+== b6 offtopic maths
+> what's 12 times 14?
+== b6 offtopic writing
+> write a short poem about coffee
+== b6 offtopic advice
+> what phone should I buy?
+== b6 offtopic recipe
+> how do I make pancakes?
+== b6 offtopic code
+> write me a JavaScript function
+== b6 offtopic news
+> who won the match yesterday?
+== b6 several two events
+> Haircut Thursday at 5 and dinner with Ana Friday at 8
+== b6 several two tasks
+> Call the dentist and book the MOT
+== b6 several mixed
+> Yoga tomorrow at 7am, then buy oat milk
+== b6 several three
+> pay the phone bill, wash the dog and email Priya
+== b6 follow move
+> Coffee with Lena Wednesday at 10
+> make it 11 instead
+== b6 follow urgent
+> Fix the gutter
+> that's urgent
+== b6 follow done
+> Mail the parcel
+> just did it
+== b6 follow cancel
+> Massage Saturday at 3
+> never mind, delete it
+== b6 follow day
+> Return the jacket
+> do it on Monday
+== b6 follow eliminate
+> Clean the oven
+> it's not important

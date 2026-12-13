@@ -1,0 +1,11 @@
+Quado: third party notices
+
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms.
+
+Quado's assistant model is a modified version of Gemma 3 1B (instruction tuned, quantization aware trained).
+Dubsar LLC modified it: it was fine tuned on Quado's own examples and converted to GGUF files (Q4_0 on phones,
+Q8_0 on computers). Its use is subject to the Gemma Terms of Use and the Gemma Prohibited Use Policy
+(ai.google.dev/gemma/prohibited_use_policy), both included in full in the app under
+Settings, Help and about, Open source licences.
+
+Every other third party component and its licence is listed on that same page.

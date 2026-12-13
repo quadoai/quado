@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Calendar widget at 4x3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_preview_card"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="September"
+            android:textColor="#F6F3EC"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/quadrant_bold" />
+        <FrameLayout
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:background="@drawable/widget_preview_pill" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="M" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="W" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="T" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="F" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="S" android:textColor="#8FA7A8" android:textSize="9sp"
+        android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="1" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="2" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="3" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="4" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="5" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="6" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="7" android:textColor="#AEC2C3" android:textSize="11sp"
+        android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/widget_preview_row"
+        android:padding="8dp">
+        <FrameLayout
+            android:layout_width="3dp"
+            android:layout_height="22dp"
+            android:background="@drawable/widget_preview_today" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Standup"
+                android:textColor="#F6F3EC"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/quadrant_bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="9:00 AM"
+                android:textColor="#AEC2C3"
+                android:textSize="10sp"
+                android:fontFamily="@font/quadrant_regular" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

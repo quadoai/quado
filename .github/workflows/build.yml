@@ -1,0 +1,33 @@
+name: Compile check
+
+# Every push: does the code still compile, phone and desktop? It no longer builds an APK —
+# the assistant's model (~530 MB) lives beside the repo, not in it, so a real Android build is
+# only possible on the machine that has it (scripts/ship.sh). The desktop installers are built
+# by desktop.yml on every v* tag.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile the phone app and the desktop app
+        run: ./gradlew :androidApp:compileDebugKotlin :desktopApp:compileKotlin --no-daemon

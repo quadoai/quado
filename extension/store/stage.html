@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quado store scenes</title>
+<!-- Store art for the Chrome, Edge and Firefox listings. Drawn by make.mjs; the popup and side panel
+     are the real extension pages (build/), answered by mock.js. No dashes in any words people read. -->
+<style>
+  @font-face { font-family: "Quado"; src: url("build/fonts/quadrant-regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Quado"; src: url("build/fonts/quadrant-medium.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Quado"; src: url("build/fonts/quadrant-semibold.woff2") format("woff2"); font-weight: 600 700; }
+  :root { --bg: #f8f5ef; --paper: #fefcf9; --paper-2: #f0ece5; --rule: #ddd9d0; --ink: #0a2021; --ink-soft: #2f4445;
+          --muted: #4e6061; --brand: #00696a; --cta: #ff7a45; --do: #e0603f; --deep: #00292b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.45 "Quado", system-ui, sans-serif; position: relative; }
+  .glow { position: absolute; inset: auto -20% -40% auto; width: 900px; height: 900px; border-radius: 50%;
+          background: radial-gradient(closest-side, rgba(0,105,106,.13), rgba(0,105,106,0)); pointer-events: none; }
+  .copy { position: absolute; left: 64px; top: 0; bottom: 0; width: 410px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .eyebrow { font: 600 13px/1 ui-monospace, "Quado", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); display: flex; gap: 10px; align-items: center; }
+  .eyebrow img { width: 26px; height: 26px; }
+  h1 { font-weight: 600; font-size: 50px; line-height: 1.04; letter-spacing: -.02em; margin: 0; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .sub { font-size: 19px; color: var(--ink-soft); margin: 0; }
+  .works { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  .win { position: absolute; left: 520px; top: 86px; width: 712px; height: 628px; border-radius: 18px; background: #fff;
+         box-shadow: 0 30px 80px rgba(10,32,33,.18), 0 2px 0 rgba(10,32,33,.04); border: 1px solid var(--rule); overflow: hidden; }
+  .bar { height: 46px; background: var(--paper-2); display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--rule); }
+  .dots { display: flex; gap: 7px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: #d7d1c7; display: block; }
+  .url { flex: 1; height: 28px; border-radius: 999px; background: #fff; border: 1px solid var(--rule); display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: var(--muted); }
+  .ext { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; }
+  .ext.on { background: #fff; box-shadow: 0 0 0 2px var(--brand); }
+  .ext img { width: 22px; height: 22px; border-radius: 6px; }
+  .page { position: absolute; top: 46px; left: 0; right: 0; bottom: 0; padding: 34px 40px; color: #2b3436; font-size: 15px; }
+  .page h2 { font-size: 26px; margin: 0 0 6px; color: #1b2426; font-weight: 600; }
+  .page .meta { color: #7a8486; font-size: 13px; margin-bottom: 18px; }
+  .page p { margin: 0 0 12px; max-width: 560px; }
+  .line { height: 10px; border-radius: 5px; background: #eceae5; margin: 10px 0; }
+  mark { background: rgba(0,105,106,.18); color: inherit; padding: 1px 2px; border-radius: 3px; }
+  .pop { position: absolute; right: 12px; top: 52px; width: 360px; height: 0; border-radius: 14px; overflow: hidden;
+         box-shadow: 0 18px 50px rgba(10,32,33,.25); border: 1px solid var(--rule); background: var(--bg); }
+  .pop iframe, .side iframe { border: 0; width: 100%; height: 100%; display: block; }
+  .side { position: absolute; top: 46px; right: 0; bottom: 0; width: 330px; border-left: 1px solid var(--rule); background: var(--bg); transform: translateX(0); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .side.off { transform: translateX(105%); }
+  .menu { position: absolute; left: 250px; top: 238px; width: 290px; background: #fff; border-radius: 10px; border: 1px solid #dcdcdc;
+          box-shadow: 0 12px 30px rgba(0,0,0,.16); padding: 6px 0; font-size: 14px; color: #222; }
+  .menu div { padding: 7px 16px; display: flex; gap: 10px; align-items: center; }
+  .menu .sep { height: 1px; background: #e8e8e8; padding: 0; margin: 5px 0; }
+  .menu .hit { background: #e9f3f3; }
+  .menu img { width: 16px; height: 16px; border-radius: 4px; }
+  .toast { position: absolute; right: 18px; bottom: 18px; width: 330px; background: #fff; border-radius: 12px; border: 1px solid var(--rule);
+           box-shadow: 0 14px 40px rgba(10,32,33,.2); padding: 14px 16px; display: flex; gap: 12px; font-size: 14px; }
+  .toast img { width: 34px; height: 34px; border-radius: 9px; }
+  .toast b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .flow { position: absolute; left: 520px; top: 120px; width: 712px; display: grid; gap: 22px; }
+  .card { background: var(--paper); border: 1px solid var(--rule); border-radius: 22px; padding: 22px 26px; display: flex; gap: 18px; align-items: center; box-shadow: 0 10px 30px rgba(10,32,33,.06); }
+  .card .big { font-weight: 600; font-size: 22px; } .card .small { color: var(--muted); font-size: 15px; }
+  .card img { width: 52px; height: 52px; border-radius: 14px; }
+  .arrow { text-align: center; color: var(--brand); font: 600 14px/1 ui-monospace, monospace; letter-spacing: .14em; }
+  .ticks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .tick { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: 16px; font-size: 15px; }
+  .tick b { display: block; color: var(--brand); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+  /* small tile and marquee */
+  body.tile { background: var(--deep); color: #f6f3ec; }
+  body.tile .glow { background: radial-gradient(closest-side, rgba(101,210,210,.22), rgba(101,210,210,0)); inset: -50% -30% auto auto; width: 520px; height: 520px; }
+  body.tile .copy { left: 168px; width: 250px; gap: 8px; }
+  body.tile .eyebrow { color: #65d2d2; font-size: 11px; } body.tile .eyebrow img { display: none; }
+  body.tile h1 { font-size: 30px; color: #f6f3ec; } body.tile h1 em { color: #65d2d2; }
+  body.tile .sub { font-size: 13px; color: #c4d4d5; }
+  .tilemark { position: absolute; left: 28px; top: 70px; width: 120px; height: 120px; border-radius: 30px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+  body.marquee .copy { left: 80px; width: 520px; } body.marquee h1 { font-size: 58px; }
+  body.marquee .win { left: 660px; top: 40px; width: 680px; height: 480px; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="copy">
+  <div class="eyebrow"><img src="build/icons/icon48.png" alt="">Quado for your browser</div>
+  <h1 id="h"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="works" id="works">Chrome · Edge · Firefox · Brave · Arc · Vivaldi · Opera</div>
+</div>
+<div id="stage"></div>
+<script>
+const P = new URLSearchParams(location.search);
+const scene = P.get("s") || "1";
+const $ = (s, r = document) => r.querySelector(s);
+const enc = (o) => encodeURIComponent(JSON.stringify(o));
+const say = (h, sub) => { $("#h").innerHTML = h; $("#sub").textContent = sub; };
+const browser = (url, page, opts = {}) => `
+  <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">${url}</div>
+  <div class="ext ${opts.on ? "on" : ""}"><img src="build/icons/icon32.png" alt=""></div></div>
+  <div class="page">${page}</div>${opts.extra || ""}</div>`;
+const article = `<h2>The quiet power of a weekly review</h2><div class="meta">8 min read</div>
+  <p>Once a week, look at everything you said you would do. Most of it is not urgent. Some of it is not even yours.</p>
+  <div class="line" style="width:92%"></div><div class="line" style="width:86%"></div><div class="line" style="width:78%"></div>
+  <div class="line" style="width:90%"></div><div class="line" style="width:64%"></div>`;
+const syllabus = `<h2>CHEM 241 · Organic Chemistry</h2><div class="meta">Week 9 · Course page</div>
+  <p>Read chapter 12 before Tuesday's lecture. <mark>Submit the lab report by Thursday at 11:59 PM.</mark> Quiz 4 opens Friday.</p>
+  <p>Office hours move to Wednesday this week, 2 to 4 in room 210.</p>
+  <div class="line" style="width:88%"></div><div class="line" style="width:80%"></div><div class="line" style="width:70%"></div>`;
+// The real popup, answered by mock.js; act(doc) drives it once it has loaded.
+function popup(height, reply, act) {
+  const box = $(".pop"); box.style.height = height + "px";
+  const f = document.createElement("iframe");
+  f.src = "build/popup.html?r=" + enc(reply);
+  f.onload = () => setTimeout(() => act && act(f.contentDocument, f.contentWindow), 250);
+  box.append(f);
+}
+function side(off) {
+  const s = document.createElement("div"); s.className = "side" + (off ? " off" : "");
+  s.innerHTML = `<iframe src="build/panel.html"></iframe>`; $(".win").append(s); return s;
+}
+async function type(doc, text, ms = 45) {
+  const t = doc.getElementById("line"); t.focus();
+  for (const ch of text) { t.value += ch; await new Promise((r) => setTimeout(r, ms)); }
+}
+const N = window.__names = { day: (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-US", { weekday: "long" }); } };
+
+if (scene === "1" || scene === "anim") {
+  say("Say it the way you&rsquo;d <em>say it.</em>", "Type one line and press Enter. Quado works out the day, the time, the reminder and which box it belongs in.");
+  $("#stage").innerHTML = browser("medium.com/the-quiet-power-of-a-weekly-review", article, { on: true, extra: `<div class="pop"></div>` });
+  const reply = { add: "Noted. “Dentist” is on Friday from 3:00 to 4:00 PM. I'll remind you an hour before." };
+  if (scene === "1") popup(420, reply, (d) => { d.getElementById("line").value = "Dentist Friday at 3pm, remind me an hour before"; d.getElementById("add").click(); });
+  else popup(420, reply, async (d) => {
+    await new Promise((r) => setTimeout(r, 700));
+    await type(d, "Dentist Friday at 3pm, remind me an hour before");
+    await new Promise((r) => setTimeout(r, 500)); d.getElementById("add").click();
+    await new Promise((r) => setTimeout(r, 2200));
+    $(".pop").style.transition = "opacity .4s"; $(".pop").style.opacity = "0";
+    say("Your day, <em>beside every page.</em>", "Do first and the next seven days, one click away. Tick things off without leaving the tab.");
+    const s = side(true); setTimeout(() => s.classList.remove("off"), 300);
+    document.title = "done";
+  });
+}
+if (scene === "2") {
+  say("Right click anything <em>you read.</em>", "Highlight a deadline on any page and add it to Quado. The page address comes along, so you can find it again.");
+  $("#stage").innerHTML = browser("canvas.university.edu/courses/chem241/week9", syllabus, { extra: `
+    <div class="menu"><div>Copy</div><div>Search the web for &ldquo;Submit the lab report&hellip;&rdquo;</div><div class="sep"></div>
+    <div class="hit"><img src="build/icons/icon16.png" alt="">Add &ldquo;Submit the lab report by Thursday&hellip;&rdquo; to Quado</div>
+    <div><img src="build/icons/icon16.png" alt="">Add this page to Quado</div><div class="sep"></div><div>Inspect</div></div>
+    <div class="toast"><img src="build/icons/icon48.png" alt=""><div><b>Added to Quado</b>&ldquo;Submit the lab report&rdquo; is in Do first, due Thursday at 11:59 PM.</div></div>` });
+}
+if (scene === "3") {
+  say("Your day, <em>beside every page.</em>", "Do first and the next seven days in the side panel. Tick things off without leaving the tab.");
+  $("#stage").innerHTML = browser("docs.google.com/document/essay-draft", article.replace("The quiet power of a weekly review", "History essay, draft 2"), { on: true });
+  side(false);
+}
+if (scene === "4") {
+  say("Thirty tabs open? <em>Make them a list.</em>", "Every tab in the window becomes one checklist note in Quado. Close them all and read when you have time.");
+  $("#stage").innerHTML = browser("news.ycombinator.com", article.replace("The quiet power of a weekly review", "Ask: how do you keep track of what to read?"), { on: true, extra: `<div class="pop"></div>` });
+  popup(470, { note: "Made a reading list of 7 tabs: “Reading list, today” is in your notes. Close those tabs?" }, (d) => {
+    const s = d.getElementById("said"); s.textContent = "Made a reading list of 7 tabs. “Reading list, today” is in your notes."; s.classList.remove("hidden");
+    d.getElementById("closeRow").classList.remove("hidden");
+  });
+}
+if (scene === "5") {
+  say("Private <em>by design.</em>", "The extension talks only to the Quado app on your computer. There is no server in between and nothing to sign up for.");
+  $("#stage").innerHTML = `<div class="flow">
+    <div class="card"><img src="build/icons/icon48.png" alt=""><div><div class="big">Your browser</div><div class="small">Popup, right click, side panel, shortcuts</div></div></div>
+    <div class="arrow">STAYS ON THIS COMPUTER</div>
+    <div class="card"><img src="build/icons/icon128.png" alt=""><div><div class="big">Quado on this computer</div><div class="small">Reads the line, saves it, answers. Works with no internet.</div></div></div>
+    <div class="ticks"><div class="tick"><b>No server</b>Nothing goes over the internet</div><div class="tick"><b>No sign up</b>No account for the extension</div><div class="tick"><b>Never deletes</b>Adding only, with Undo</div></div></div>`;
+}
+if (scene === "tile") {
+  document.body.classList.add("tile");
+  say("Your planner, <em>in every tab.</em>", "Chrome, Edge and Firefox. Private, with Quado on your computer.");
+  $("#works").remove();
+  $("#stage").innerHTML = `<img class="tilemark" src="build/icons/icon128.png" alt="">`;
+}
+if (scene === "marquee") {
+  document.body.classList.add("marquee");
+  say("Your planner, <em>in every tab.</em>", "Type a line, right click a deadline, see your day beside any page. Private, with Quado on your computer.");
+  $("#stage").innerHTML = browser("canvas.university.edu/courses/chem241/week9", syllabus, { on: true });
+  side(false);
+}
+</script>
+</body>
+</html>

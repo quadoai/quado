@@ -1,0 +1,36 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+androidApp/build/
+desktopApp/build/
+shared/build/
+ui/build/
+site-deploy/.cloudflare/
+keys-worker/.cloudflare/
+*.apk
+*.aab
+/keystore.jks
+/keystore.properties
+
+# This machine's GRADLE_USER_HOME was pointed at /gradle at some point, so
+# the project-root "gradle" folder holds a full ~2GB build cache (caches/,
+# daemon/, wrapper/dists, jdks/, native/) alongside the actual wrapper files.
+# Only the wrapper jar + properties belong in version control.
+/gradle/*
+!/gradle/wrapper
+/gradle/wrapper/*
+!/gradle/wrapper/gradle-wrapper.jar
+!/gradle/wrapper/gradle-wrapper.properties
+shots/
+tools/dataset/
+desktopApp/src/main/kotlin/com/quadrant/desktop/Probe.kt
+__pycache__/
+site-deploy/.indexnow-last

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Link a device · Quado</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#00292b" media="(prefers-color-scheme: dark)">
+<style>
+@font-face { font-family: "Grotesk"; src: url("/fonts/quadrant-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Grotesk"; src: url("/fonts/quadrant-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --bg: #f8f5ef; --panel: #fefcf9; --ink: #0a2021; --soft: #2f4445; --muted: #4e6061; --rule: #ddd9d0; --brand: #00696a; --on: #fff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #00292b; --panel: #0c3638; --ink: #f6f3ec; --soft: #c9d6d6; --muted: #aec2c3; --rule: #1f4a4c; --brand: #4bc6d9; --on: #0a2021; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Grotesk", "Helvetica Neue", Arial, sans-serif; }
+main { width: min(480px, 100%); background: var(--panel); border: 1px solid var(--rule); border-radius: 28px; padding: 32px 26px; text-align: center; }
+img { width: 64px; height: 64px; }
+h1 { font-size: 30px; line-height: 1.1; letter-spacing: -.02em; margin: 16px 0 10px; }
+p { color: var(--soft); margin: 0 0 12px; }
+a.btn { display: block; margin: 20px 0 8px; padding: 14px 20px; border-radius: 14px; background: var(--brand); color: var(--on); font-weight: 700; text-decoration: none; }
+small { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/favicon.svg" alt="">
+  <h1>Open this in Quado</h1>
+  <p id="p">This link adds a device to your Quado account. It opens in the Quado app on this phone.</p>
+  <a class="btn" id="open" href="quado://link">Open Quado</a>
+  <small>No Quado yet? <a href="/#download">Get it here</a>, then point your camera at the code again.<br>The code holds no secret, and this page sends nothing anywhere.</small>
+</main>
+<script>
+  // The code lives after the #, which browsers never send to a server; it goes straight to the app.
+  var h = location.hash;
+  if (h.length > 3) document.getElementById("open").href = "quado://link" + h;
+  else document.getElementById("p").textContent = "This page needs the code from another device's screen. Point your phone's camera at it.";
+</script>
+</body>
+</html>

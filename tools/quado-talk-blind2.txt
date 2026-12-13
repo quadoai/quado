@@ -1,0 +1,179 @@
+# Second blind batch, scored once before fixing.
+
+== c1 earlier by half an hour
+> Parent teacher meeting Wednesday at 4pm
+? \+event
+> make it half an hour earlier
+? ~event .*time 16:00→15:30
+! \+
+
+== c2 change both day and time
+> Squash with Ben Tuesday at 6pm
+? \+event "Squash with Ben"
+> move it to Thursday at 7
+? ~event "Squash with Ben": date {tue}→{thu}, time 18:00→19:00
+! \+
+
+== c3 task due date by name
+> the taxes are due Monday
+? ~task "File taxes": due .*→{mon}|\+task
+! -task
+
+== c4 how many left on groceries
+> how many things are left on my groceries list?
+? reply:.*2
+! \+
+
+== c5 is anything due tomorrow
+> is anything due tomorrow?
+? reply:
+! \+
+
+== c6 put the note in a folder
+> move the trip ideas note to my Travel folder
+? ~note "Trip ideas": folder →Travel
+! \+
+
+== c7 unpin
+> Note: door code 4417
+? \+note
+> pin it
+? ~note .*pinned false→true
+> actually unpin it
+? ~note .*pinned true→false
+! \+
+
+== c8 rename note made just now
+> note: gift ideas for Dad
+? \+note
+> call it Dad's birthday gifts
+? ~note .*title .*→Dad's birthday gifts
+! \+task
+
+== c9 reopen a task
+> I finished the essay
+? ✓task "Hand in the essay"
+> oops, not done yet
+? ~task "Hand in the essay": done true→false
+! \+
+
+== c10 move to delegate
+> Organise the team lunch
+? \+task "Organise the team lunch"
+> delegate it
+? ~task "Organise the team lunch": box .*→delegate
+! \+
+
+== c11 add a description
+> Fix the bike
+? \+task "Fix the bike"
+> add a note that the back tyre is flat
+? ~task "Fix the bike": desc .*back tyre is flat
+! \+note
+
+== c12 move the gym an hour earlier by name
+> move the gym an hour earlier
+? ~event "Gym": .*time 07:00→06:00
+! \+
+
+== c13 lunch with sam where
+> where's lunch?
+? reply:.*Cafe Rio
+! \+
+
+== c14 what time does the dentist finish
+> what time does the dentist finish?
+? reply:.*4
+! \+
+
+== c15 make the team meeting stop repeating
+> stop the team meeting repeating
+? ~event "Team meeting": .*rep weekly→none
+! \+
+
+== c16 every other week
+> Bin day Thursday
+? \+(event|task)
+> it's every other week
+? ~(event|task) .*rep|every 2|repeatEvery|reply:.*can't repeat
+! \+task
+
+== c17 two follow ups mixed with a question
+> Interview at Acme Tuesday at 10am
+? \+event
+> what's the address again?
+! \+
+> it's at 12 Main Street
+? ~event .*loc .*→12 Main Street
+! \+
+
+== c18 tomorrow morning
+> Call the plumber
+? \+task "Call the plumber"
+> tomorrow morning
+? ~task "Call the plumber": due .*→{+1}
+! \+
+
+== c19 at the end of the day
+> Send the invoice today
+? \+task "Send the invoice"
+> remind me at 5
+? ~task "Send the invoice": .*(rem|time)
+! \+
+
+== c20 is my essay overdue
+> is the essay overdue?
+? reply:.*(not|No|isn't|due)
+! \+
+
+== c21 outside: call mum for me
+> could you call my mum for me?
+? reply:.*can't make calls
+! \+
+
+== c22 outside: translate
+> translate hello into Spanish
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+
+== c23 stays a chore: call the bank
+> call the bank
+? \+task "Call the bank"
+
+== c24 settings then back to a note
+> Note: wedding playlist
+? \+note
+> turn the sounds off
+? setting
+> add Dancing Queen
+? ~note .*body.*Dancing Queen
+! \+task
+
+== c25 delete two things
+> delete the gym and the dentist
+? -event "Gym"
+? -event "Dentist"
+
+== c26 thank and new event with only a time
+> thanks Quado
+> Coffee at 3
+? \+event "Coffee" .* 15:00
+
+== c27 named with typo-ish casing
+> Move LUNCH WITH SAM to 2pm
+? ~event "Lunch with Sam": .*time 13:00→14:00
+! \+
+
+== c28 next one
+> when's my next team meeting?
+? reply:.*10
+! \+
+
+== c29 question about count of events tomorrow
+> how many events do I have tomorrow?
+? reply:.*2
+! \+
+
+== c30 finish step by name
+> I filled the form for the taxes
+? ~task "File taxes": steps .*xFill the form
+! \+

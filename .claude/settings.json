@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(adb devices)",
+      "Bash(adb -s emulator-5554 shell dumpsys *)",
+      "Bash(adb -s 4B011FDAS003YW shell dumpsys *)",
+      "Bash(adb -s emulator-5554 logcat -d *)",
+      "Bash(adb -s emulator-5554 shell cat *)",
+      "Bash(adb -s emulator-5554 shell pm list *)",
+      "Bash(adb -s emulator-5554 shell settings get *)",
+      "Bash(./gradlew :shared:jvmTest)",
+      "Bash(./gradlew -q :shared:jvmTest)",
+      "Bash(./gradlew -q :desktopApp:compileKotlin)",
+      "Bash(./gradlew :desktopApp:compileKotlin)",
+      "Bash(./gradlew :shared:compileKotlinJvm)",
+      "Bash(node --check *)",
+      "Bash(systemctl is-active *)",
+      "mcp__claude_ai_Claude_Docs__read",
+      "mcp__claude_ai_Claude_Docs__guide"
+    ]
+  }
+}

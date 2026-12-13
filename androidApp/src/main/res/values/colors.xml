@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#FF00292B</color>
+    <!-- The disc behind the splash mark; ui/ColdOpen.kt SPLASH_DISC matches it. -->
+    <color name="splash_disc">#FF183532</color>
+    <color name="surface_1">#FF0C3638</color>
+    <color name="surface_2">#FF134446</color>
+    <color name="accent">#FF65D2D2</color>
+    <color name="ic_launcher_background">#FF0C3638</color>
+</resources>

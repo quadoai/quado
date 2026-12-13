@@ -1,0 +1,68 @@
+QUADO EXTENSION: STORE LISTING TEXT (paste into Chrome, Edge and Firefox)
+No dashes anywhere, plain words, the app's own voice. Pictures are in out/ (make.mjs draws them).
+
+NAME
+Quado
+
+SHORT DESCRIPTION (Chrome 132 characters max, Firefox summary 250)
+Add tasks, notes and events to Quado from any page. Type a line, right click a deadline, see your day beside every tab.
+
+LONG DESCRIPTION
+Quado is the planner that tells you what to do next. This extension puts it in every tab.
+
+Say it the way you'd say it
+Type one line, like "Dentist Friday at 3pm, remind me an hour before", and press Enter. Quado works out the day, the time, the reminder and which box of your matrix it belongs in. Every add has an Undo.
+
+Right click anything you read
+Highlight a deadline on a course page, an email or an article and add it to Quado. The page address comes along, so you can find it again. Save any link as a note.
+
+Your day beside every page
+The side panel shows Do first and the next seven days. Tick things off without leaving the tab.
+
+Thirty tabs open? Make them a list
+Every open tab in the window becomes one checklist note in Quado. Close them all and read when you have time.
+
+Reminders even when Quado is closed
+The extension keeps the next day of reminders and shows them if the app isn't open.
+
+Private by design
+The extension talks only to the Quado app on your computer, through the browser's own connection to installed apps. Nothing goes over the internet, there is no account for the extension, and it never deletes anything.
+
+Needs the Quado app for Windows, Mac or Linux, free at quadoai.com. In Quado, turn on Settings, Connections, Your browser.
+
+Shortcuts: Ctrl+Shift+Y opens Quado. Ctrl+Shift+U adds the words you selected.
+
+CATEGORY
+Productivity (Chrome: Productivity > Tools if asked; Firefox: Productivity)
+
+WEBSITE / SUPPORT
+https://quadoai.com
+ask@quadoai.com
+
+PRIVACY POLICY
+https://quadoai.com/privacy
+
+SINGLE PURPOSE (Chrome)
+Add tasks, notes and events to the Quado desktop app from the browser, and show today's plan beside the page.
+
+PERMISSION REASONS (Chrome privacy tab)
+nativeMessaging: talks to the Quado app installed on this computer; nothing goes over the internet.
+contextMenus: right click to add the selected words, the page or a link to Quado.
+storage: remembers the last action so Undo works, and the next day of reminders.
+notifications: shows the result of a right click, and reminders when Quado is closed.
+alarms: wakes up for reminders when Quado is closed.
+scripting and activeTab: reads the selected words only when you press the shortcut.
+sidePanel: shows Do first and the next seven days beside the page.
+tabs (optional, asked on click): lists open tabs when you turn them into a reading list.
+Remote code: No.
+Data collected: none (tick nothing, then tick the three certifications).
+
+NOTES FOR REVIEWERS (Edge, Firefox)
+This extension talks only to the Quado desktop app on the same computer through native messaging. It sends nothing over the internet and collects no data. To test it: install Quado from https://quadoai.com, open Settings, Connections, Your browser and turn it on, then use the toolbar popup, the right click menu or the side panel.
+
+PICTURES (out/)
+1-say-it.png, 2-right-click.png, 3-side-panel.png, 4-reading-list.png, 5-private.png   screenshots, 1280 x 800, upload in this order
+promo-small-440x280.png        Chrome small promo tile
+promo-marquee-1400x560.png     Chrome marquee (used if Chrome features it)
+logo-300.png                   Edge store logo (300 x 300)
+demo.mp4, demo.gif             16 second demo: for the website, socials, and a YouTube link the stores accept

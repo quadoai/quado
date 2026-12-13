@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quado</string>
+    <string name="matrix_widget_label">Quado Matrix</string>
+    <string name="matrix_widget_description">Your four boxes. Tick, edit, remove and add tasks.</string>
+    <string name="calendar_widget_label">Quado Calendar</string>
+    <string name="calendar_widget_description">Agenda, month or week views with a live "now" marker.</string>
+    <string name="notes_widget_label">Quado Notes</string>
+    <string name="notes_widget_description">Your latest notes, and a quick way to jot a new one.</string>
+    <string name="assistant_widget_label">Quado (Assistant)</string>
+    <string name="assistant_widget_description">Tell Quado what you need in plain words and pick from the options.</string>
+    <string name="todo_widget_label">Quado To do</string>
+    <string name="todo_widget_description">Your tasks by when they are due, with a ring to tick them off.</string>
+    <string name="shortcut_capture">Quick capture</string>
+    <string name="shortcut_capture_long">Save a task, event or note</string>
+    <string name="shortcut_speak">Speak a capture</string>
+    <string name="shortcut_speak_long">Say it and save it</string>
+    <string name="shortcut_ask">Ask Quado</string>
+    <string name="shortcut_tomorrow">Plan tomorrow</string>
+    <string name="capture_widget_label">Quado Capture</string>
+    <string name="capture_widget_description">Save a task, event or note in one line, without opening the app.</string>
+    <string name="scan_widget_label">Quado Scan</string>
+    <string name="scan_widget_description">Scan a page with the camera straight into a PDF, without opening the app.</string>
+    <string name="shortcut_scan">Quick scan</string>
+    <string name="shortcut_scan_long">Scan a page to a PDF</string>
+    <string name="today_widget_label">Quado Today</string>
+    <string name="today_widget_description">Your whole day as a timeline: events and timed tasks in order, with what is left to do.</string>
+</resources>

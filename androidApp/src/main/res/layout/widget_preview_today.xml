@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Today widget at 4x4. RemoteViews only: no plain View. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_preview_card"
+    android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TODAY" android:textColor="#8FA7A8" android:textSize="7sp"
+        android:fontFamily="@font/quadrant_regular" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tuesday, October 13" android:textColor="#F6F3EC" android:textSize="13sp" android:textStyle="bold"
+        android:fontFamily="@font/quadrant_bold" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_preview_accent_pill" android:paddingStart="7dp" android:paddingEnd="7dp" android:text="+" android:textColor="#00292B" android:textSize="11sp" android:textStyle="bold"
+        android:fontFamily="@font/quadrant_bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="All day" android:textColor="#AEC2C3" android:textSize="8sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/widget_preview_row" android:padding="6dp">
+            <FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_preview_dot_schedule" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mum's birthday" android:textColor="#F6F3EC" android:textSize="10sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="#8FA7A8" android:textSize="8sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="9:30" android:textColor="#AEC2C3" android:textSize="8sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/widget_preview_row" android:padding="6dp">
+            <FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_preview_dot_delegate" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Standup" android:textColor="#F6F3EC" android:textSize="10sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="until 9:45" android:textColor="#8FA7A8" android:textSize="8sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="11:00" android:textColor="#AEC2C3" android:textSize="8sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/widget_preview_row" android:padding="6dp">
+            <FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_preview_dot_do" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Write the report" android:textColor="#F6F3EC" android:textSize="10sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Do first" android:textColor="#8FA7A8" android:textSize="8sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="2:30" android:textColor="#AEC2C3" android:textSize="8sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/widget_preview_row" android:padding="6dp">
+            <FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_preview_dot_schedule" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dentist" android:textColor="#F6F3EC" android:textSize="10sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="until 3:15 · High St" android:textColor="#8FA7A8" android:textSize="8sp" android:maxLines="1"
+        android:fontFamily="@font/quadrant_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

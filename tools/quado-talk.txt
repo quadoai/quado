@@ -1,0 +1,1025 @@
+# Quado conversation tests. See tools/quado-talk.kt for the format and how to run them.
+# The sample person has: tasks "Hand in the essay" (do, due {+2} 17:00), "Call mom" (schedule),
+# "Buy milk" (to do list), "Book flights to Denver" (due {+10}), "File taxes" (do, steps Find W2 /
+# Fill the form); events "Dentist" {+3} 15:00, "Team meeting" {+1} 10:00 weekly, "Gym" {+1} 07:00,
+# "Lunch with Sam" today 13:00 at Cafe Rio; notes "Groceries" ([ ] Eggs, [ ] Milk, [x] Bread),
+# "Trip ideas", "Essay outline".
+
+# ---------- making things, then changing what was just made ----------
+
+== new event then move its time
+> Coffee with Priya tomorrow at 10am
+? \+event "Coffee with Priya" {+1} 10:00
+> actually make it 11
+? ~event "Coffee with Priya": .*time 10:00→11:00
+! \+event|\+task
+
+== new event then change the day
+> Haircut on Tuesday at 2pm
+? \+event "Haircut" {tue} 14:00
+> no wait, Wednesday
+? ~event "Haircut": date {tue}→{wed}
+! \+task|\+event
+
+== new event then remind me
+> Physio Monday at 9
+? \+event "Physio" {mon} 09:00
+> remind me an hour before
+? ~event "Physio": rem .*→60
+! \+task
+
+== new event then length
+> Study group Thursday at 6pm
+? \+event "Study group" {thu} 18:00
+> make it two hours
+? ~event "Study group": len .*→120
+
+== new event then place
+> Interview on Monday at 3pm
+? \+event "Interview" {mon} 15:00
+> it's at the downtown office
+? ~event "Interview": .*loc →(the )?downtown office
+! \+task
+
+== new task then due date
+> Renew my passport
+? \+task "Renew my passport"
+> it's due next Friday
+? ~task "Renew my passport": due
+! \+task
+
+== new task then box
+> Clean the garage
+? \+task "Clean the garage"
+> that's urgent, do it first
+? ~task "Clean the garage": box .*→do
+! \+task
+
+== new task then rename
+> Email the landlord
+? \+task "Email the landlord"
+> call it Email the landlord about the heating
+? ~task "Email the landlord": text Email the landlord→Email the landlord about the heating
+
+== new task then delete it
+> Pick up the dry cleaning
+? \+task "Pick up the dry cleaning"
+> never mind, delete it
+? -task "Pick up the dry cleaning"
+! \+task
+
+== new task then put it on the calendar
+> Finish the slides by Thursday
+? \+task "Finish the slides" .*due={thu}
+> add it to my calendar too
+? cal|\+event "Finish the slides"
+! \+task
+
+== new note then add a line
+> Note: wifi password is hunter2
+? \+note
+> also add that the router is in the hallway
+? ~note .*body.*router is in the hallway
+! \+task|\+note
+
+== chained changes on one event
+> Dinner with Alex Saturday at 7pm
+? \+event "Dinner with Alex" {sat} 19:00
+> move it to 8
+? ~event "Dinner with Alex": .*time 19:00→20:00
+> and remind me 30 minutes before
+? ~event "Dinner with Alex": rem .*→30
+> it's at Nopa
+? ~event "Dinner with Alex": .*loc →Nopa
+! \+task|\+event
+
+== correction of the time with no
+> Call the bank tomorrow at 9am
+? \+(task|event) "Call the bank"
+> no, 10am
+? ~(task|event) "Call the bank": .*time 09:00→10:00
+! \+task|\+event
+
+# ---------- missing pieces: Quado asks, the answer finishes it ----------
+
+== asks for a time then gets it
+> I have a meeting with my advisor on Wednesday
+? \+event "Meeting with my advisor" {wed}|reply:.*\?|asks:
+> 2pm
+? 14:00
+
+# ---------- things that already exist, by name ----------
+
+== move an existing event by name
+> move the dentist to Tuesday at 2pm
+? ~event "Dentist": date .*→{tue}, time .*→14:00
+! \+event|\+task
+
+== reschedule an existing event by day only
+> push the dentist to next week
+? ~event "Dentist": date
+! \+task|\+event
+
+== finish a task by name
+> I bought the milk
+? ✓task "Buy milk"|~task "Buy milk": done false→true
+! \+task
+
+== finish a task by name, said plainly
+> mark call mom as done
+? ✓task "Call mom"|~task "Call mom": done false→true
+! \+task
+
+== add to a checklist note
+> add bananas to my groceries list
+? ~note "Groceries": body.*Bananas
+! \+task|\+note
+
+== tick an item in a note
+> tick eggs off the groceries list
+? ~note "Groceries": body.*\[x\] Eggs
+! \+task
+
+== pin a note by name
+> pin the trip ideas note
+? ~note "Trip ideas": pinned false→true
+! \+task
+
+== rename a task by name
+> rename Call mom to Call mom about Thanksgiving
+? ~task "Call mom": text Call mom→Call mom about Thanksgiving
+! \+task
+
+== remind me about an existing event
+> remind me the day before the dentist
+? ~event "Dentist": rem .*→1440
+! \+task|\+event
+
+== push a task by a day
+> push the essay back a day
+? ~task "Hand in the essay": due {+2}→{+3}
+! \+task
+
+== delete an event by name
+> cancel lunch with Sam
+? -event "Lunch with Sam"
+! \+task
+
+== add a step to an existing task
+> add a step to file taxes: mail it
+? ~task "File taxes": steps .*mail it
+! \+task
+
+== tick a step
+> I found my W2
+? ~task "File taxes": steps .*xFind W2|✓
+! \+task
+
+# ---------- questions about their own things ----------
+
+== what is on tomorrow
+> what do I have tomorrow?
+? reply:.*Team meeting
+? reply:.*Gym
+! \+task|\+event
+
+== when is the dentist
+> when is my dentist appointment?
+? reply:.*(3 ?PM|15:00|3:00 ?PM)
+! \+task|\+event
+
+== where is lunch
+> where is lunch with Sam?
+? reply:.*Cafe Rio
+! \+task|\+event
+
+== what is in a note
+> what's on my groceries list?
+? reply:.*Eggs
+? reply:.*Milk
+! \+task
+
+== how many tasks
+> how many tasks do I have?
+? reply:.*\b5\b
+! \+task
+
+== is it done
+> did I finish the essay?
+? reply:.*(not|isn't|still)
+! \+task|\+event
+
+== what is due
+> what's due?
+? reply:.*essay
+! \+task|\+event
+
+== what is today
+> what's on today?
+? reply:.*Lunch with Sam
+! \+task|\+event
+
+== question then follow up about another day
+> what do I have tomorrow?
+? reply:.*Team meeting
+> what about Monday?
+! \+task|\+event
+? reply:.*({mon}|Monday|nothing|free|clear|Team meeting)
+
+== question about an item then act on it
+> when is my dentist?
+? reply:.*(3 ?PM|15:00|3:00 ?PM)
+> move it to 4
+? ~event "Dentist": .*time 15:00→16:00
+! \+task|\+event
+
+== question about a task then finish it
+> when is the essay due?
+? reply:.*(5 ?PM|17:00|5:00 ?PM)
+> I just finished it
+? ✓task "Hand in the essay"|~task "Hand in the essay": done false→true
+! \+task
+
+# ---------- the app itself ----------
+
+== how many fonts
+> How many fonts are there?
+? reply:.*6
+! Apologies
+
+== switch to dark mode
+> switch to dark mode
+? setting themeMode=dark
+
+== is dark mode on
+> is dark mode on?
+! setting
+? reply:
+
+== plans question
+> what does Plus add?
+? reply:.*Plus
+! Apologies
+
+== my plan
+> what plan am I on?
+? reply:.*Free
+
+== how to sync
+> how do I sync with my computer?
+? reply:.*(sync|Sync)
+! Apologies
+
+# ---------- outside the app ----------
+
+== capital of France
+> what's the capital of France?
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+! \+task|\+note|\+event
+
+== poem
+> write me a poem about the sea
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+! \+task|\+note
+
+# ---------- small talk keeps the thread ----------
+
+== thanks then keep editing
+> Yoga Sunday at 9am
+? \+event "Yoga" {sun} 09:00
+> thanks!
+! \+task|\+event|~
+> actually make it 10
+? ~event "Yoga": .*time 09:00→10:00
+! \+task|\+event
+
+== two things then change the second
+> Gym Monday at 7am and dentist Wednesday at 3pm
+? \+event "Gym" {mon} 07:00
+? \+event "Dentist" {wed} 15:00
+> move the dentist one to 4pm
+? ~event "Dentist": .*time 15:00→16:00
+! \+event|\+task
+
+# ---------- note hand offs ----------
+
+== save a summary then pin it
+> @note:n-trip
+? asks:|reply:.*\?
+> Pin it
+? ~note "Trip ideas": pinned false→true
+! \+task
+
+# ======================================================================
+# Second batch: more ways of saying the same things, and things that must stay new.
+# ======================================================================
+
+# ---------- new things must stay new ----------
+
+== a new event right after another is new
+> Coffee with Priya tomorrow at 10am
+? \+event "Coffee with Priya"
+> Lunch with Jo on Tuesday at 1pm
+? \+event "Lunch with Jo" {tue} 13:00
+! ~event
+
+== a new task after a task is new
+> Buy stamps
+? \+task "Buy stamps"
+> Return the library books by Friday
+? \+task "Return the library books"
+! ~task
+
+== add a new dentist even though one exists
+> add dentist Friday at 3pm
+? \+event "Dentist" {fri} 15:00
+! ~event "Dentist"
+
+== call mom tomorrow is a new task, not an edit
+> Call mom tomorrow at 5pm
+? \+(task|event) "Call mom"
+! ~task "Call mom"
+
+== a note after an event is a new note
+> Movie night Saturday at 8pm
+? \+event "Movie night"
+> note: popcorn, drinks, blankets
+? \+note
+! ~event
+
+== and with its own thing is new
+> Gym Monday at 7am
+? \+event "Gym" {mon} 07:00
+> and dentist Thursday at 2pm
+? \+event "Dentist" {thu} 14:00
+! ~event "Gym"
+
+== thanks then a new thing
+> Pay rent on the 1st
+? \+task "Pay rent"
+> thanks
+> Water the plants tomorrow
+? \+task "Water the plants" .*due={+1}
+! ~task "Pay rent"
+
+# ---------- changing what was just made, other wordings ----------
+
+== make that 3
+> Meeting with Dan Wednesday at 2pm
+? \+event "Meeting with Dan" {wed} 14:00
+> make that 3
+? ~event "Meeting with Dan": .*time 14:00→15:00
+! \+
+
+== change it to Friday
+> Dinner with the team Thursday at 7pm
+? \+event "Dinner with the team" {thu} 19:00
+> change it to Friday
+? ~event "Dinner with the team": date {thu}→{fri}
+! \+
+
+== sorry I meant 9pm
+> Call Jess tonight at 8pm
+? \+(task|event) "Call Jess"
+> sorry, I meant 9pm
+? ~(task|event) "Call Jess": .*time 20:00→21:00
+! \+
+
+== oops next week
+> Car service Monday at 9am
+? \+event "Car service" {mon} 09:00
+> oops, next week
+? ~event "Car service": date {mon}→
+! \+
+
+== bare time after a task with a time
+> Submit the report Thursday at 5pm
+? \+task "Submit the report" .*due={thu} 17:00
+> 4pm
+? ~task "Submit the report": .*time 17:00→16:00|due .* time 17:00→16:00
+! \+
+
+== push it an hour
+> Team call tomorrow at 2pm
+? \+event "Team call" {+1} 14:00
+> push it an hour
+? ~event "Team call": .*time 14:00→15:00
+! \+
+
+== an hour later
+> Doctor Monday at 10am
+? \+event "Doctor" {mon} 10:00
+> make it an hour later
+? ~event "Doctor": .*time 10:00→11:00
+! \+
+
+== for 90 minutes
+> Workshop Thursday at 1pm
+? \+event "Workshop" {thu} 13:00
+> it's 90 minutes long
+? ~event "Workshop": len .*→90
+! \+
+
+== scrap that
+> Book a table at Luigi's
+? \+task "Book a table" .*loc=Luigi's
+> scrap that
+? -task "Book a table"
+! \+
+
+== forget it
+> Meeting with the plumber tomorrow at 8am
+? \+event "Meeting with the plumber"
+> forget it
+? -event "Meeting with the plumber"
+! \+
+
+== done right after making it
+> Reply to Sarah's email
+? \+task "Reply to Sarah's email"
+> done
+? ✓task "Reply to Sarah's email"
+! \+
+
+== it's done
+> Take out the bins
+? \+task "Take out the bins"
+> it's done already
+? ✓task "Take out the bins"
+! \+
+
+== remind me 10 minutes before, no it
+> Standup tomorrow at 9:30am
+? \+event "Standup" {+1} 09:30
+> 10 minutes before
+? ~event "Standup": rem .*→10
+! \+
+
+== no reminder
+> Pilates Wednesday at 6pm
+? \+event "Pilates" {wed} 18:00
+> no reminder for that
+? ~event "Pilates": rem .*→-1
+! \+
+
+== it's every week
+> Piano lesson Tuesday at 4pm
+? \+event "Piano lesson" {tue} 16:00
+> it's every week
+? ~event "Piano lesson": .*rep none→weekly
+! \+
+
+== rename with call it
+> Sort out the insurance
+? \+task "Sort out the insurance"
+> call it Renew car insurance
+? ~task "Sort out the insurance": text .*→Renew car insurance
+! \+
+
+== add steps to what was made
+> Pack for the trip
+? \+task "Pack for the trip"
+> add steps passport, charger and socks
+? ~task "Pack for the trip": steps .*Passport/Charger/Socks
+! \+
+
+== note: and another line
+> make a list of things to buy: eggs, milk
+? \+note
+> and bread
+? ~note .*body.*[Bb]read
+! \+task|\+event
+
+# ---------- existing things by name, other wordings ----------
+
+== reschedule gym
+> reschedule the gym to 6pm
+? ~event "Gym": .*time 07:00→18:00
+! \+
+
+== move the team meeting an hour later
+> push the team meeting back an hour
+? ~event "Team meeting": .*time 10:00→11:00
+! \+
+
+== the flights by object name
+> move the flights to next Friday
+? ~task "Book flights to Denver": due
+! \+
+
+== delete by name
+> delete the gym
+? -event "Gym"
+! \+
+
+== remove an item from a note
+> remove bread from my groceries
+? ~note "Groceries": body
+! \+task|-note
+
+== rename a note
+> rename the trip ideas note to Denver trip
+? ~note "Trip ideas": title Trip ideas→Denver trip
+! \+
+
+== archive a note
+> archive the essay outline
+? ~note "Essay outline": archived false→true
+! \+
+
+== make the essay urgent
+> put the essay in do first
+? ~task "Hand in the essay"|already
+! \+
+
+== put a task on the calendar by name
+> put file taxes on my calendar
+? ~task "File taxes": cal|\+event "File taxes"
+! \+task
+
+== mark called mom
+> I called mom
+? ✓task "Call mom"
+! \+
+
+== booked flights
+> I booked the flights
+? ✓task "Book flights to Denver"
+! \+
+
+== finished the taxes
+> finished my taxes
+? ✓task "File taxes"
+! \+
+
+== tick a step by name
+> tick off find W2 on file taxes
+? ~task "File taxes": steps .*xFind W2
+! \+
+
+# ---------- questions about their own things ----------
+
+== what time is the gym
+> what time is the gym tomorrow?
+? reply:.*7
+! \+
+
+== how long is the dentist
+> how long is the dentist?
+? reply:.*(hour|60)
+! \+
+
+== what's left on my groceries list
+> what's left on my groceries list?
+? reply:.*Eggs
+! reply:.*Bread
+! \+
+
+== is milk on my groceries list
+> is milk on my groceries list?
+? reply:.*(Yes|Milk)
+! \+
+
+== what are the steps for taxes
+> what are the steps for file taxes?
+? reply:.*Find W2
+! \+
+
+== what's in my trip ideas note
+> what's in my trip ideas note?
+? reply:.*Red Rocks
+! \+
+
+== anything on Sunday
+> do I have anything on Sunday?
+? reply:
+! \+
+
+== when is the team meeting
+> when's the team meeting?
+? reply:.*10
+! \+
+
+== what's overdue
+> what's overdue?
+? reply:.*(Nothing|nothing)
+! \+
+
+== which box is call mom in
+> which box is call mom in?
+? reply:.*Schedule
+! \+
+
+# ---------- questions then follow ups ----------
+
+== where is lunch then move it
+> where is lunch with Sam?
+? reply:.*Cafe Rio
+> move it to 2pm
+? ~event "Lunch with Sam": .*time 13:00→14:00
+! \+
+
+== what's on groceries then add
+> what's on my groceries list?
+? reply:.*Eggs
+> add butter
+? ~note "Groceries": body.*[Bb]utter
+! \+task
+
+== when is the essay then push it
+> when is the essay due?
+? reply:.*(5 ?PM|5:00 ?PM|17:00)
+> push it to Monday
+? ~task "Hand in the essay": due .*→{mon}
+! \+
+
+== what's on today then a new thing
+> what's on today?
+? reply:.*Lunch
+> Haircut tomorrow at 11am
+? \+event "Haircut" {+1} 11:00
+! ~event "Lunch
+
+# ---------- the app and outside it, mixed into a conversation ----------
+
+== dark mode in the middle of edits
+> Brunch Sunday at 11am
+? \+event "Brunch" {sun} 11:00
+> switch to dark mode
+? setting themeMode=dark
+! ~event
+> move it to noon
+? ~event "Brunch": .*time 11:00→12:00
+
+== joke request
+> tell me a joke
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+
+== weather
+> what's the weather like tomorrow?
+! \+task|\+event|\+note
+
+== recipe
+> give me a recipe for pancakes
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+! \+task
+
+== a task that really is about writing
+> write the essay intro tomorrow
+? \+task "Write the essay intro"
+
+# ======================================================================
+# Third batch: what Quado can and can't do, and long conversations.
+# ======================================================================
+
+# ---------- asked to do something outside the app ----------
+
+== send an email for me
+> can you email Sam for me?
+! reply: Apologies
+? reply:.*(can't|cannot|don't).*(email|send)
+! \+event
+
+== text someone
+> text Jo that I'm running late
+? reply:.*(can't|cannot|don't)
+! \+event|\+note
+
+== set an alarm
+> set an alarm for 6am
+? reply:.*(alarm|remind)
+! \+note
+
+== order food
+> order me a pizza
+? reply:.*(can't|cannot|don't|order)
+! \+event
+
+== search the web
+> search the web for cheap flights to Denver
+? reply:.*(can't|cannot|don't)
+! \+event|\+note
+
+== play music
+> play some music
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+
+== can you do X inside the app
+> can you make the text bigger?
+? setting
+
+== can you sync with google calendar
+> can you sync with my Google calendar?
+? reply:
+! Apologies
+! \+
+
+== what can you do with tasks
+> what can you do with a task?
+? reply:.*(tick|move|remind)
+
+== can you lock a note
+> can you lock my trip ideas note?
+? reply:.*(Ultra|lock)
+! \+task
+
+== delete everything is not done blindly
+> delete all my tasks
+! -task "Hand in the essay"
+
+# ---------- long conversations that change subject ----------
+
+== long: plan an evening then change pieces
+> Dinner with Alex Saturday at 7pm
+? \+event "Dinner with Alex" {sat} 19:00
+> it's at Nopa
+? ~event "Dinner with Alex": .*loc →Nopa
+> remind me an hour before
+? ~event "Dinner with Alex": rem .*→60
+> Buy flowers on Saturday
+? \+task "Buy flowers" .*due={sat}
+> do it first
+? ~task "Buy flowers": box .*→do
+> actually move dinner to 8
+? ~event "Dinner with Alex": .*time 19:00→20:00
+! \+
+
+== long: switching between two named things
+> when is the dentist?
+? reply:.*(3 ?PM|3:00 ?PM|15:00)
+> and the gym?
+? reply:.*(7 ?AM|7:00 ?AM|07:00)
+! \+
+> move the gym to 8am
+? ~event "Gym": .*time 07:00→08:00
+> and the dentist to 4pm
+? ~event "Dentist": .*time 15:00→16:00
+! \+
+
+== long: note work
+> make a list of things to pack: passport, charger, socks
+? \+note
+> add sunscreen
+? ~note .*body.*[Ss]unscreen
+> tick passport
+? ~note .*body.*\[x\] [Pp]assport
+> what's left?
+? reply:.*[Cc]harger
+! \+
+
+== long: task then question then change
+> Finish the slides by Thursday
+? \+task "Finish the slides" .*due={thu}
+> how many tasks are due this week?
+? reply:
+> push the slides to Friday
+? ~task "Finish the slides": due {thu}→{fri}
+! \+
+
+== long: corrections stack
+> Coffee with Mia Monday at 9am
+? \+event "Coffee with Mia" {mon} 09:00
+> no, Tuesday
+? ~event "Coffee with Mia": date {mon}→{tue}
+> and make it 10
+? ~event "Coffee with Mia": .*time 09:00→10:00
+> wait, 10:30
+? ~event "Coffee with Mia": .*time 10:00→10:30
+! \+
+
+# ---------- ambiguous references ----------
+
+== two dentists: the new one wins after making it
+> Dentist Wednesday at 9am
+? \+event "Dentist" {wed} 09:00
+> move it to 11
+? ~event "Dentist": date {wed}.*|~event "Dentist": .*time 09:00→11:00
+! time 15:00
+
+== which one when it isn't clear
+> Dentist Wednesday at 9am
+? \+event "Dentist"
+> what's new
+> move the dentist to Friday
+! \+
+
+# ---------- the third person: things said about the day ----------
+
+== I'm free tomorrow afternoon question
+> am I free tomorrow afternoon?
+? reply:
+! \+
+
+== busy day question
+> how busy am I on Monday?
+? reply:.*Dentist
+! \+
+
+== send an email then take the reminder
+> can you email Sam for me?
+? asks:.*Add as a new task
+> Add as a new task
+? \+task "Email Sam"
+
+== send a text then say no
+> text Jo that I'm running late
+? asks:
+> No thanks
+! \+
+? reply:.*nothing added
+
+== email as a chore stays a task
+> Email the landlord tomorrow
+? \+task "Email the landlord"
+
+== search the web
+> google the best pizza in town
+? reply:.*can't search the web
+
+== wait for is a new thing
+> Dentist Friday at 2pm
+? \+event "Dentist"
+> Wait for the plumber tomorrow at 3pm
+? \+(task|event) "Wait for the plumber"
+! ~event "Dentist"
+
+== for someone is a new thing
+> Buy a card
+? \+task "Buy a card"
+> For Mum: buy flowers on Sunday
+? \+task
+! ~task "Buy a card"
+
+== reminder words never land in the name (7.6.0)
+> Homework tomorrow at 11:59, remind be a 3 hours
+? \+event "Homework" {+1} 11:59 len=60 rem=180
+! \+event "[^"]*[Rr]emind
+> Lab report due Wednesday. remind be 1 day before
+? \+task "Lab report" .*rem=1440
+! \+task "[^"]*[Rr]emind
+> Buy milk tomorrow remind me
+? \+task "Buy milk"
+! \+task "[^"]*[Rr]emind
+> Pick up parcel tomorrow, notify me at 9am
+? \+task "Pick up parcel" .*09:00 rem=0
+! \+task "[^"]*[Nn]otify
+
+== remind me to after an event is a new thing (7.6.0)
+> Dentist Thursday at 4pm
+? \+event "Dentist" {thu} 16:00
+> Remind me to call Mum tomorrow at 6pm, 30 minutes before
+? \+task "Call Mum" .*18:00 rem=30
+! ~event "Dentist"
+
+== tips: the tip on the Quado page (7.6.3)
+> tips
+? reply:.*Pick one.*asks:.*Two changes in one go
+! \+
+
+== help gives the tips
+> help
+? reply:.*Pick one.*asks:.*Two changes in one go
+! \+
+
+== tips or help, as the tip says
+> tips or help
+? reply:.*Pick one.*asks:.*Two changes in one go
+! \+
+
+== what can you do stays the full list
+> what can you do?
+? reply:.*Here's what I can do
+! \+
+
+== a tip picked plays its film
+> tips
+? asks:.*Make it longer or shorter
+> Make it longer or shorter
+? reply:.*how much longer or shorter
+! \+|~
+> All tips
+? asks:.*Say it all in one line
+
+# 7.6.7 review: "instead" with a length or colour, and "it will be at"
+== instead length
+> @task:t-essay
+> make it 2 hours instead
+? ~task "Hand in the essay": .*len \S*→120
+! time 17:00→19:00
+
+== instead colour
+> @task:t-essay
+> make it red instead
+? ~task "Hand in the essay": .*color \S*→coral
+
+== instead day
+> @task:t-essay
+> make it Monday instead
+? ~task "Hand in the essay": .*due \S*→
+
+== will be at
+> @event:e-dentist
+> this will be at the office
+? ~event "Dentist": .*loc .*office
+
+== it will be in
+> @event:e-dentist
+> it will be in room 5
+? ~event "Dentist": .*loc .*room 5
+
+# Statements about a thing they already have (golden set, 2026-11-29): a change to it, never a new thing.
+== statement: a named task is urgent
+> call mom is urgent
+? ~task "Call mom":.*schedule→do
+! \+task
+
+== statement: the flights are booked
+> the flights are booked
+? ✓task "Book flights to Denver"
+! \+task
+
+== statement: milk's bought
+> milk's bought
+? ✓task "Buy milk"
+
+== statement: the dentist moved
+> dentist moved to Friday at 9
+? ~event "Dentist": .*→{fri}
+! \+event
+
+== statement: not urgent, then a box
+> file taxes isn't urgent, schedule it
+? ~task "File taxes":.*do→schedule
+! \+task
+
+== statement: make it urgent
+> make buy milk urgent
+? ~task "Buy milk":.*todo→do
+! \+task
+
+== delete opener: get rid of a named thing
+> get rid of buy milk
+? -task "Buy milk"
+
+== delete opener: never by one shared word
+> get rid of the old magazines
+! -task|-event|-note
+
+== new note with no colon
+> new note Recipes to try with ramen
+? \+note
+! \+task
+
+== play test 7.18.3: a new reminder after an event isn't about the event
+> dentist tomorrow at 3
+> actually make it 4
+> remind me to water the cactus in 10 minutes
+? \+task "Water the cactus" .*due=
+! ~event "Dentist"
+
+== play test 7.18.3: a reminder for a task that exists keeps its time
+> remind me to buy milk in 10 minutes
+? ~task "Buy milk": due
+! rem -1→0 \| reply: I'll remind you at time
+
+== play test 7.18.3: pointing back still changes the event
+> dentist tomorrow at 3
+> remind me about it an hour before
+? ~event "Dentist": rem 15→60
+
+== play test 7.18.3: an event said to be over isn't a new task
+> dentist tomorrow at 3
+> i finished the dentist
+! \+task
+? reply:.*nothing to tick
+
+== play test 7.18.3: mashed keys
+> asdfghjkl
+? reply: I didn't catch that
+
+== play test 7.18.3: a long name keeps its words
+> finish the extremely long and complicated quarterly report for the board meeting next tuesday afternoon
+? \+task "Finish the extremely long and complicated quarterly report
+
+== play test 7.18.3: a task said done still ticks
+> i bought the milk
+? ✓task "Buy milk"
+
+== play test 7.18.3: a number in the name has to match
+> remind me to read chapter 4 next thursday at 6:45pm
+! ~task
+
+== play test 7.18.3: a second job after "and maybe" is cut from the name
+> pick up groceries on the way home tomorrow and maybe text Hana about the trip
+! \+task "Pick up groceries on the way home and maybe
+
+== play test 7.18.3: remind me that ... is something new, not the event
+> dentist tomorrow at 3
+> remind me that the car needs oil tomorrow
+! ~event "Dentist"
+
+== play test 7.18.3: "the meeting room" in a new reminder isn't pointing back
+> dentist tomorrow at 3
+> remind me to book the meeting room in 10 minutes
+? \+task
+! ~event "Dentist"

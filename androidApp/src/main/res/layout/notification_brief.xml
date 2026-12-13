@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Brief expanded (7.18.3): the day as a picture, then the brief itself as text, so it reads even when the picture doesn't. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/brief_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="8dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+
+    <ImageView
+        android:id="@+id/brief_picture"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:maxHeight="124dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Your day: Quado's four boxes and today's events" />
+
+    <TextView
+        android:id="@+id/brief_rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:maxLines="4"
+        android:ellipsize="end"
+        android:lineSpacingExtra="2dp"
+        android:textAppearance="@style/TextAppearance.Compat.Notification" />
+</LinearLayout>

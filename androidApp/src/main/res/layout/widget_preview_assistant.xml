@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Quado widget: the mark's four cells in the corners, the prompt between. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_preview_card">
+    <FrameLayout android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="top|start" android:layout_margin="10dp" android:background="@drawable/widget_preview_cell_do" />
+    <FrameLayout android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="top|end" android:layout_margin="10dp" android:background="@drawable/widget_preview_cell_schedule" />
+    <FrameLayout android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="bottom|start" android:layout_margin="10dp" android:background="@drawable/widget_preview_cell_delegate" />
+    <FrameLayout android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="bottom|end" android:layout_margin="10dp" android:background="@drawable/widget_preview_cell_eliminate" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="QUADO" android:textColor="#8FA7A8" android:textSize="7sp"
+        android:fontFamily="@font/quadrant_regular" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="What needs doing?" android:textColor="#F6F3EC" android:textSize="12sp" android:textStyle="bold"
+        android:fontFamily="@font/quadrant_bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/widget_preview_accent_pill" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Ask" android:textColor="#00292B" android:textSize="10sp" android:textStyle="bold"
+        android:fontFamily="@font/quadrant_bold" />
+    </LinearLayout>
+</FrameLayout>

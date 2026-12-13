@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long press shortcuts on the app's icon (7.2.0). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="capture"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_capture"
+        android:shortcutShortLabel="@string/shortcut_capture"
+        android:shortcutLongLabel="@string/shortcut_capture_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.quado.app"
+            android:targetClass="com.quadrant.app.widget.QuickCaptureActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="speak"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_speak"
+        android:shortcutShortLabel="@string/shortcut_speak"
+        android:shortcutLongLabel="@string/shortcut_speak_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.quado.app"
+            android:targetClass="com.quadrant.app.widget.QuickCaptureActivity">
+            <extra android:name="listen" android:value="true" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.quado.app"
+            android:targetClass="com.quadrant.app.widget.QuickScanActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ask"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_ask"
+        android:shortcutShortLabel="@string/shortcut_ask">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.quado.app"
+            android:targetClass="com.quadrant.app.MainActivity">
+            <extra android:name="tab" android:value="3" />
+            <extra android:name="ask" android:value="true" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="tomorrow"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_tomorrow"
+        android:shortcutShortLabel="@string/shortcut_tomorrow">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.quado.app"
+            android:targetClass="com.quadrant.app.MainActivity">
+            <extra android:name="planTomorrow" android:value="true" />
+        </intent>
+    </shortcut>
+</shortcuts>

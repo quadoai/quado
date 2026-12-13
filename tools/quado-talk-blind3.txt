@@ -1,0 +1,233 @@
+# Third blind batch (7.6.3): hard follow ups on one thing, written before any fixing and scored once.
+
+== d1 the screenshot: handed over, then a length
+> @task:t-mom
+> Change the duration to 5 hours
+? ~task "Call mom": .*len \S*→300
+! \+
+
+== d2 the screenshot: picked, a change with no value
+> @[t-mom] change the duration of the task
+? reply:.*How long
+! \+
+
+== d3 picked, then the value alone
+> @[t-mom] change the duration of the task
+> 5 hours
+? ~task "Call mom": .*len \S*→300
+! \+
+
+== d4 two changes in one line
+> @task:t-essay
+> move it to Monday and remind me an hour before
+? ~task "Hand in the essay": .*due \S*→{mon}
+? ~task "Hand in the essay": .*rem \S*→60|reply:.*remind
+! \+
+
+== d5 typo in the day
+> @task:t-flights
+> push it to thrusday
+? ~task "Book flights to Denver": .*due \S*→
+! \+
+
+== d6 a correction after a change
+> @event:e-dentist
+> move it to 4pm
+? ~event "Dentist": .*time 15:00→16:00
+> no, 4:30
+? ~event "Dentist": .*time 16:00→16:30
+! \+
+
+== d7 hours then minutes
+> @task:t-taxes
+> it'll take about an hour and a half
+? ~task "File taxes": .*len \S*→90
+! \+
+
+== d8 longer after a length
+> @event:e-gym
+> make it 90 minutes
+? ~event "Gym": .*len \S*→90
+> actually make it 15 minutes longer
+? ~event "Gym": .*len \S*→105
+! \+
+
+== d9 rename with quotes
+> @task:t-mom
+> rename it to "Call mom about Sunday"
+? ~task "Call mom": .*text .*→Call mom about Sunday
+! \+
+
+== d10 rename then change the new one by name
+> @task:t-mom
+> call it Ring grandma
+? ~task "Call mom": .*text .*→Ring grandma
+> remind me 10 minutes before
+? ~task "Ring grandma": .*rem \S*→10
+! \+
+
+== d11 step added, ticked, removed
+> @task:t-taxes
+> add a step: print the return
+? ~task "File taxes": .*steps .*Print the return
+> tick off find W2
+? ~task "File taxes": .*steps .*xFind W2
+> remove the step fill the form
+? ~task "File taxes": .*steps .*→xFind W2/Print the return
+! \+
+
+== d12 box in plain words
+> @task:t-mom
+> this is really urgent now
+? ~task "Call mom": .*box \S+→do
+! \+
+
+== d13 not important any more
+> @task:t-essay
+> it's not important anymore
+? ~task "Hand in the essay": .*box|reply:
+! \+task
+
+== d14 place then a question about it
+> @event:e-dentist
+> it's at the clinic on 5th street
+? ~event "Dentist": .*loc .*→.*clinic
+> where is it again?
+? reply:.*clinic
+! \+
+
+== d15 event length by end time
+> @event:e-lunch
+> make it end at 2:30
+? ~event "Lunch with Sam": .*len \S*→90
+! \+
+
+== d16 note line added then removed by name
+> @[n-groceries] add butter
+? ~note "Groceries": .*body
+> actually take the butter off
+? ~note "Groceries": .*body
+! \+
+
+== d17 named task length, polite
+> could you please give the taxes about 2 hours
+? ~task "File taxes": .*len \S*→120
+! \+
+
+== d18 named event moved, with a time and day
+> hey quado can you push the dentist to next tuesday at 11
+? ~event "Dentist": .*date \S*→.*time 15:00→11:00
+! \+
+
+== d19 picked event, delete it
+> @[e-gym] cancel it please
+? -event "Gym"
+! \+
+
+== d20 handed task, done in passing
+> @task:t-milk
+> got it, done
+? ✓task "Buy milk"|~task "Buy milk": .*done false→true
+! \+
+
+== d21 handed, then a fresh new task stays new
+> @task:t-essay
+> add a task to buy printer ink
+? \+task "Buy printer ink"
+! ~task "Hand in the essay"
+
+== d22 handed, then a question about the week stays a question
+> @task:t-essay
+> what do I have tomorrow?
+? reply:
+! \+|~
+
+== d23 handed event, repeat weekdays
+> @event:e-gym
+> repeat it every weekday
+? ~event "Gym": .*rep
+! \+
+
+== d24 handed event, stop repeating
+> @event:e-standup
+> stop it repeating
+? ~event "Team meeting": .*rep \S*→none
+! \+
+
+== d25 reminder a day before, said loosely
+> @event:e-dentist
+> ping me the day before
+? ~event "Dentist": .*rem \S*→1440
+! \+
+
+== d26 remove the reminder said loosely
+> @event:e-dentist
+> remind me 30 minutes before
+? ~event "Dentist": .*rem \S*→30
+> actually no reminder
+? ~event "Dentist": .*rem \S*→-1
+! \+
+
+== d27 colour by name
+> make the gym green
+? ~event "Gym": .*color \S*→sage
+! \+
+
+== d28 three changes, the last by plain words
+> @task:t-flights
+> make it due Thursday
+? ~task "Book flights to Denver": .*due \S*→
+> 30 minutes
+? ~task "Book flights to Denver": .*len \S*→30
+> and put it in do first
+? ~task "Book flights to Denver": .*box \S+→do
+! \+
+
+== d29 a new task then two plain changes
+> Pick up the dry cleaning tomorrow
+? \+task "Pick up the dry cleaning"
+> set a reminder 2 hours before
+? ~task "Pick up the dry cleaning": .*rem \S*→120
+> the place is Main Street Cleaners
+? ~task "Pick up the dry cleaning": .*loc .*→.*Main Street
+! \+task "(?!Pick)
+
+== d30 a new event then plain changes
+> Dinner with Ana Saturday at 7pm
+? \+event "Dinner with Ana"
+> change the length to 2 hours
+? ~event "Dinner with Ana": .*len \S*→120
+> location: Luigi's
+? ~event "Dinner with Ana": .*loc .*→.*Luigi
+! \+event "(?!Dinner)
+
+== d31 mention mid sentence, change the time
+> can you change the time of @[e-lunch] to 12:30
+? ~event "Lunch with Sam": .*time 13:00→12:30
+! \+
+
+== d32 mention, add a note to it
+> add a note to @[t-essay] saying use APA style
+? ~task "Hand in the essay": .*desc .*APA
+! \+
+
+== d33 handed, then put on calendar with a time
+> @task:t-mom
+> put it on my calendar tomorrow at 6pm
+? ~task|LinkTask|\+event|calendar
+! \+task
+
+== d34 undo what was done by mistake
+> @task:t-essay
+> move it to Friday
+? ~task "Hand in the essay"
+> never mind, delete it
+? -task "Hand in the essay"
+! \+
+
+== d35 something to do, said while another thing is handed over
+# First run expected a refusal; a to do "Order flowers for her" is a fair reading too. Never a change to Call mom.
+> @task:t-mom
+> order flowers for her
+? reply:.*(?:can't|cannot)|\+task "Order flowers
+! ~task

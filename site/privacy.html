@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Quado</title>
+<meta name="description" content="No sign up, no analytics in the app, no ads. Your tasks, events, notes and what you say to Quado stay on your own devices.">
+<link rel="canonical" href="https://quadoai.com/privacy">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg: #f3f4f6; --panel: #ffffff; --ink: #16191e; --soft: #4a515c; --muted: #7a818c; --rule: #dfe2e7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1114; --panel: #171a1f; --ink: #eef0f3; --soft: #b3b9c2; --muted: #7d848f; --rule: #272b32; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0f1114; --panel: #171a1f; --ink: #eef0f3; --soft: #b3b9c2; --muted: #7d848f; --rule: #272b32; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.65; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+a { color: inherit; }
+.back { color: var(--muted); text-decoration: none; font-size: 15px; }
+h1 { font-size: 40px; line-height: 1.1; margin: 18px 0 6px; letter-spacing: -0.02em; }
+.lead { color: var(--soft); margin: 0 0 28px; }
+section { background: var(--panel); border: 1px solid var(--rule); border-radius: 18px; padding: 20px 22px; margin-bottom: 14px; }
+h2 { font-size: 19px; margin: 0 0 8px; }
+p { margin: 0 0 10px; color: var(--soft); }
+p:last-child { margin-bottom: 0; }
+footer { color: var(--muted); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">‹ Quado</a>
+<h1>Privacy</h1>
+<p class="lead">Short version: no sign up, no analytics in the app, no advertising. What you put in Quado stays on your devices, and our server only ever sees scrambled codes.</p>
+<section>
+<h2>Your things are yours</h2>
+<p>Your tasks, events, notes, attachments and anything you say to Quado are written to your own devices. There is no sign up: no email, no password, no name. Nothing you put in Quado is uploaded unless you switch on sync through Quado, and even then neither Quado nor anyone working on it can read it. There is no analytics, no crash reporting, no advertising and no outside code watching you use it.</p>
+<p>Quado runs on this device. What you type to it is answered here; it is never sent anywhere.</p>
+<p>Found for you is off until you turn it on. On a phone, Quado then reads new notifications, after you also allow notification access in the phone&#x27;s own settings; on a computer, it reads new mail in one account you connect with an app password. Both are read on the device itself, only to offer the appointments, bookings and deadlines in them, and nothing is added without your yes. The words are never sent anywhere, nothing is marked read or changed, and the app password is kept in a file only you can open on that computer. Turn it off, or disconnect the mail, any time.</p>
+<p>Connected calendars are off until you add one. On a phone, Quado can read the calendars the phone already holds, after you allow calendar access; on any device, it can read a private calendar link you paste in. They are read on the device, straight from your calendar&#x27;s own server to you, never through us. Quado only shows those events and reminds you before them; it never changes them, and they are not part of your Quado data, sync or backups. Remove a link, or switch the phone&#x27;s calendars off, any time.</p>
+<p>Syncing through a folder on storage you own goes between your machines. Sync through Quado keeps one file for your account on our server, sealed on your device with your User ID and passcode before it leaves, so we hold only scrambled data we can&#x27;t open. Remove it any time under Settings, Sync. You switch each kind on yourself.</p>
+</section>
+<section>
+<h2>Reading pictures</h2>
+<p>Reading words from a picture or a scan uses Google&#x27;s ML Kit text recognition on your device. The pictures and the words never leave it, but ML Kit itself sends Google basic device information (the model, the system version) and error codes, which Google says it uses for diagnostics and usage statistics and does not pass to anyone else.</p>
+</section>
+<section>
+<h2>What Google Play sees</h2>
+<p>If you get Quado from Google Play, Google handles the download under its own privacy policy. Bought through Google Play, a plan is paid to Google under its own privacy policy. The app sends our server the purchase&#x27;s token, which we check with Google to put the plan on your account. Google gets only a scrambled code for the account, never your codes, and we never get your name, email address or Google account.</p>
+</section>
+<section>
+<h2>Deleting your account</h2>
+<p>To delete your account, use Settings, Sync, More options, Delete Quado account, or the page <a href="delete">quadoai.com/delete</a>. It removes everything our server keeps for the account at once, apart from its scrambled code for 45 days, so a linked device can&#x27;t make it again, and the scrambled code of a device that used the free trial. Everything on your devices stays on them. A subscription keeps billing until you cancel it where you bought it.</p>
+</section>
+<section>
+<h2>This website</h2>
+<p>This website counts visits with Cloudflare Web Analytics: how many people opened a page, never who they are. It sets no cookies, keeps nothing on your device and doesn't follow you to other sites. Ask Quado, the help bubble on the site, answers in your browser, so nothing you type in it reaches us.</p>
+</section>
+<footer>Everything above about the app is also in the app, under Settings, Help and about, Terms. Questions: the support address on the <a href="./">Quado page</a>.</footer>
+</main>
+</body>
+</html>

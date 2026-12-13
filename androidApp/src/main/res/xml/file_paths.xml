@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="attachments" path="attachments/" />
+    <!-- Where a photograph waits between the camera and the crop. -->
+    <cache-path name="scans" path="." />
+</paths>

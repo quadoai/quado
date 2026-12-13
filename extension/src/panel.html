@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quado today</title>
+<link rel="stylesheet" href="quado.css">
+<style>
+  body { padding: 14px; display: grid; gap: 12px; }
+  h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; font-weight: 600; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  li { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 9px 12px; display: flex; gap: 10px; align-items: center; }
+  li .tick { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--do); background: none; cursor: pointer; flex: none; padding: 0; }
+  li .tick:hover { background: color-mix(in srgb, var(--do) 25%, transparent); }
+  li.done { opacity: .5; text-decoration: line-through; }
+  .empty { color: var(--muted); font-size: 13px; }
+  pre { white-space: pre-wrap; font: inherit; margin: 0; }
+</style>
+</head>
+<body>
+  <header><img class="mark" src="icons/mark.svg" alt="" aria-hidden="true"><span class="grow">Today</span>
+    <button class="chip" id="refresh">Refresh</button></header>
+  <div class="row"><textarea id="line" placeholder="Add to Quado…" style="min-height:44px"></textarea></div>
+  <div class="said hidden" id="said" role="status" aria-live="polite"></div>
+  <h2>Do first</h2>
+  <ul id="first"><li class="empty">Loading…</li></ul>
+  <h2>Coming up</h2>
+  <div class="said" id="agenda"><span class="empty">Loading…</span></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="state">Quado on this computer</span></div>
+  <script src="panel.js"></script>
+</body>
+</html>

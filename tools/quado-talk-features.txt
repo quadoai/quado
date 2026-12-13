@@ -1,0 +1,165 @@
+# 7.9.0 helpers: rhythm, back planning, the week check, stuck rescue (talk harness format).
+
+== rhythm asked with nothing finished yet
+> when am I most productive?
+? reply:.*learn your rhythm
+! \+task|\+event
+
+== plan out a task with a due day
+> Finish the history essay in two weeks
+? \+task
+> plan it out
+? \+task "History essay: Outline"
+? \+task "History essay: Revise"
+? reply:.*worked back
+
+== plan out with no date asks for the deadline
+> Clean the garage
+? \+task "Clean the garage"
+> plan it out
+? reply:.*have to be done by
+
+== a full day is said
+> Workshop tomorrow from 8am to 8pm
+? \+event "Workshop"
+> Dinner with Jo tomorrow at 8pm
+? \+event "Dinner with Jo"
+? reply:.*Heads up
+? asks: Move it to .* / Keep it there
+> Keep it there
+? reply:.*stays
+! \+task
+
+== the third move says so
+> push hand in the essay back a day
+> push hand in the essay back a day
+> push hand in the essay back a day
+? reply:.*move 3
+
+== the offer to plan out is a tap away
+> Write the cover letter by next Friday
+? \+task "Write the cover letter"
+? asks: Plan it out / No thanks
+> Plan it out
+? \+task "Cover letter: Outline"
+
+== a full day, then move it where there is room
+> Workshop tomorrow from 8am to 8pm
+> Dinner with Jo tomorrow at 8pm
+? asks: Move it to
+> Move it to Thursday
+? ~event "Dinner with Jo": date
+! \+task|\+event
+
+== overwhelmed is heard
+> I'm overwhelmed
+? reply:.*a lot
+? asks: What should I do first\? / Plan my day / Brief me
+! \+task
+
+== bulk wording
+> wipe my calendar
+? reply:.*can't delete everything
+! -event|\+task
+
+== trash setting
+> empty the trash after 14 days
+? setting trashKeepDays=14
+
+== twice a day repeats
+> take my meds every day at 8am and 8pm
+? \+event "Take my meds" \S+ 08:00 len=15 rem=0 rep=daily
+? \+event "Take my meds" \S+ 20:00 len=15 rem=0 rep=daily
+
+== note commands by name
+> turn groceries into a checklist
+? ~note "Groceries"
+> put trip ideas in the Work folder
+? ~note "Trip ideas": folder →Work
+> make tasks from trip ideas
+? \+task "Denver in spring"
+
+== wrapped in talk
+> ok so turn groceries into a checklist
+? ~note "Groceries"
+> hey quado buy milk is done 🙏
+? ✓task "Buy milk"
+> wipe my calendar thanks
+! -event|\+task
+
+== helpers can be turned off
+> turn off rhythm
+? setting helpersOff=rhythm
+> when am I most productive?
+? reply:.*is off
+> turn off the week check
+? setting helpersOff=rhythm,weekCheck
+> Workshop tomorrow from 8am to 8pm
+> Dinner with Jo tomorrow at 8pm
+! Heads up
+> turn rhythm back on
+? setting helpersOff=weekCheck
+
+== promises from a note
+> note: Call with Sam. I'll send Sam the deck by Friday. We might move the launch. I won't be at standup. Let me check the budget with Priya. I'll be there at 3.
+? \+note
+> what did I promise?
+? \+task "Send Sam the deck" box=\S+ due=\S+
+? \+task "Check the budget with Priya"
+! \+task "Be there
+! \+task "Be at standup
+? reply:.*found 2 things
+> what did I promise?
+? reply:.*didn't find any
+
+# 2026-12-06 review (Q1 to Q34): everyday words stay things to do, settings stay settings.
+
+== all but one is still a bulk delete
+> delete everything except the dentist
+? reply:.*can't delete everything
+! -event|-task
+
+== a chore with a light word is a task
+> Change the light bulb
+? \+task "Change the light bulb"
+! setting
+
+== a chore with a colour name is a task
+> Plant the rose bush
+! setting
+
+== taking the trash out is a chore
+> Put the trash out in 3 days
+? \+task
+! setting
+
+== starting a project opens nothing
+> Start the marketing plan
+! open|setting
+
+== a timer is not the focus length
+> Set a timer for 10 minutes
+! setting
+
+== a name that is not a name
+> Set a reminder for Dad to call me back
+! setting userName
+
+== a setting and a thing in one message
+> Switch to dark mode and add milk
+? setting themeMode=dark
+? \+task "Milk|\+task "Add milk|\+task "Buy milk
+
+== tonight at 8 is the evening
+> call mom tonight at 8
+? 20:00
+
+== Auto Brief from chat
+> Auto Brief at 7am on weekdays
+? setting autoBriefDays
+! \+event
+
+== an empty note is asked about
+> note:
+? reply:.*\?
+! \+note

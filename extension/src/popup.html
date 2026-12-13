@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quado</title>
+<link rel="stylesheet" href="quado.css">
+<style>
+  body { width: 360px; padding: 14px; display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+  <header><img class="mark" src="icons/mark.svg" alt="" aria-hidden="true"><span class="grow">Quado</span>
+    <button class="chip" id="panel" title="Today's plan beside the page">Today</button></header>
+  <label for="line" class="hint">Say it the way you'd say it out loud</label>
+  <textarea id="line" placeholder="Dentist Friday at 3pm, remind me an hour before" autofocus></textarea>
+  <div class="row">
+    <button class="btn cta" id="add">Add to Quado</button>
+    <button class="btn plain" id="page">Add this page</button>
+  </div>
+  <button class="chip" id="tabs" title="Every open tab in this window becomes one note you can tick off as you read">Turn my tabs into a reading list</button>
+  <div class="row hidden" id="closeRow"><button class="btn plain" id="closeTabs">Close those tabs</button></div>
+  <div class="said hidden" id="said" role="status" aria-live="polite"></div>
+  <div class="row hidden" id="after"><button class="btn plain" id="undo">Undo</button></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="state">Looking for Quado on this computer…</span></div>
+  <div class="hint">Enter adds it. Shift Enter starts a new line. Right click words on any page to add them.</div>
+  <script src="popup.js"></script>
+</body>
+</html>

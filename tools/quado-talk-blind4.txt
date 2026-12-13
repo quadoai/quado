@@ -1,0 +1,237 @@
+# Fourth blind batch (7.6.10): every part of the app, written before any run and scored once.
+# Written on a Saturday, so no check leans on a weekday that could be today.
+
+== b1 dark mode by plain words
+> switch to dark mode
+? setting themeMode=dark
+
+== b2 sounds off, casual
+> can you turn the sounds off
+? setting soundEnabled=false
+
+== b3 default reminder
+> remind me 30 minutes before things by default
+? setting defaultReminderMin=30
+! \+
+
+== b4 focus length
+> make my focus sessions 45 minutes
+? setting focusLengthMin=45
+! \+
+
+== b5 rename me
+> call me Alex from now on
+? setting userName=Alex
+! \+
+
+== b6 question: today
+> what do I have today?
+? reply:.*Lunch with Sam
+! \+
+
+== b7 question: tomorrow
+> what's on tomorrow
+? reply:.*(Gym|Team meeting)
+! \+
+
+== b8 free at a time
+> am I free tomorrow at 10?
+? reply:.*Team meeting
+! \+
+
+== b9 count question
+> how many tasks do I have left?
+? reply:.*\b5\b|reply:.*five
+! \+
+
+== b10 deadline question
+> when is my essay due?
+? reply:.*(Oct 26|Monday).*5
+! \+
+
+== b11 where question
+> where is lunch with Sam?
+? reply:.*Cafe Rio
+! \+
+
+== b12 add to a list note
+> add bananas to my groceries
+? ~note "Groceries": body .*bananas
+! \+task
+! \+note
+
+== b13 several to a list
+> put apples, rice and coffee on the grocery list
+? ~note "Groceries": body .*apples.*rice.*coffee
+! \+
+
+== b14 tick a list item
+> tick off eggs on my groceries
+? ~note "Groceries": body .*\[x\] Eggs
+! \+
+
+== b15 new note with words
+> make a note called Book club that says read chapter 4
+? \+note "Book club" body=.*read chapter 4
+! \+task
+
+== b16 pin a note
+> pin my trip ideas
+? ~note "Trip ideas": pinned false→true
+
+== b17 find in notes
+> which note mentions Red Rocks?
+? reply:.*Trip ideas
+! \+
+
+== b18 repeating on three days
+> gym Monday Wednesday and Friday at 6am
+? \+event "Gym".*06:00
+! \+task
+
+== b19 two things in one message
+> call the bank tomorrow and buy a birthday card on Friday
+? \+task "Call the bank" .*due={+1}
+? \+task "Buy a birthday card" .*due={fri}
+
+== b20 urgent goes in Do first
+> urgent: renew my passport by Friday
+? \+task "Renew (my )?passport" box=do .*due={fri}
+
+== b21 event with place and length
+> coffee with Priya Thursday 4pm for 90 minutes at Blue Bottle
+? \+event "Coffee with Priya" {thu} 16:00 len=90 .*loc=Blue Bottle
+
+== b22 follow up: shorter
+> coffee with Priya Thursday 4pm
+> make it 30 minutes
+? ~event "Coffee with Priya": len 60→30
+! \+
+
+== b23 follow up: rename what was just made
+> dentist checkup on November 5 at 9am
+> actually call it Teeth cleaning
+? ~(event|task) "Dentist checkup": (title|text) Dentist checkup→Teeth cleaning
+! \+
+
+== b24 done by saying so
+> I called mom
+? ✓task "Call mom"|~task "Call mom": done false→true
+
+== b25 a step done by saying so
+> I found the W2
+? ~task "File taxes": steps .*xFind W2
+
+== b26 add a step to a task
+> add print receipts as a step to file taxes
+? ~task "File taxes": steps .*print receipts
+! \+
+
+== b27 delete by name
+> delete buy milk
+? -task "Buy milk"
+
+== b28 move between boxes
+> buy milk isn't important, move it to eliminate
+? ~task "Buy milk": box todo→eliminate
+
+== b29 later by an hour
+> push the dentist back an hour
+? ~event "Dentist": time 15:00→16:00
+! \+
+
+== b30 reminder on an event by name
+> remind me about the gym 30 minutes before
+? ~event "Gym": rem \S*→30
+! \+
+
+== b31 open a place
+> open my habits
+? open habits
+
+== b32 open backups
+> take me to backups
+? open backup
+
+== b33 tips
+> tips
+? asks:|reply:.*tip
+
+== b34 how to sync
+> how do I sync my phone and computer?
+? reply:.*(WiFi|User ID|passcode|sync)
+! \+
+
+== b35 outside the app
+> what's the capital of France?
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+! \+
+
+== b36 outside the app: a poem
+> write me a poem about the ocean
+? reply: Apologies, I cannot assist with matters that pertain outside of the app\.
+! \+
+
+== b37 new habit
+> start a habit to read every day
+? \+habit "Read"|reply:.*Plus
+! \+task
+
+== b38 tick a habit
+> I drank water today
+? ✓habit "Drink water"|reply:.*Plus
+! \+
+
+== b39 use a template
+> use my packing list template
+? template "Packing list"|reply:.*Plus
+
+== b40 all day event
+> my sister's wedding on December 12, all day
+? \+event "(My )?sister's wedding" 2026-12-12 allday
+
+== b41 weekly lesson
+> piano lessons every Tuesday at 5pm
+? \+event "Piano lessons?" .*17:00 .*rep=weekly
+
+== b42 tonight with a time
+> remind me to take my meds at 9pm tonight
+? \+task "Take (my )?meds" .*due={today} 21:00
+
+== b43 follow up: a time for it
+> pick up the dry cleaning tomorrow
+> make it 5pm
+? ~task "Pick up the dry cleaning": .*time \S*→17:00
+! \+
+
+== b44 morning summary time
+> send me a morning summary at 7:30
+? setting morningSummary(Time|Plan)=.*07:30
+
+== b45 week view
+> show my calendar as a week
+? setting calendarView=detailed|open calendar
+
+== b46 what first
+> what should I work on first?
+? reply:.*(essay|taxes)
+! \+
+
+== b47 due this week
+> what's due this week?
+? reply:.*essay
+? reply:.*taxes
+! \+
+
+== b48 typos
+> add a tsk to email profesor tomorow
+? \+task "Email (the |my )?profes?sor" .*due={+1}
+
+== b49 add a line to a note
+> add visit Boulder to trip ideas
+? ~note "Trip ideas": body .*visit Boulder
+! \+
+
+== b50 cancel an event
+> cancel lunch with Sam
+? -event "Lunch with Sam"

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Evergreen (2026-11-23): the spruce night ground of quadoai.com's icon, lighter at the top
+  left, with the four cells glossy on top. The site's apple-touch-icon.png is the same picture.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
+                <item android:offset="0" android:color="#FF003B3D"/>
+                <item android:offset="0.55" android:color="#FF00292B"/>
+                <item android:offset="1" android:color="#FF001E20"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- A faint tangerine bloom behind the mark so the ground isn't flat. -->
+    <path android:pathData="M54,54m-52,0a52,52 0 1,0 104,0a52,52 0 1,0 -104,0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="34" android:centerY="30" android:gradientRadius="66">
+                <item android:offset="0" android:color="#26FF7A45"/>
+                <item android:offset="1" android:color="#00FF7A45"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,102 @@
+# Fifth blind batch (7.7.10): the gaps found while writing docs/quado-brain.md (section 8), written
+# before any fix and scored once. Checks avoid the clock where they can; the ones that need it say so.
+
+== g1 polite move right after making it
+> Dentist Thursday at 4pm
+? \+event "Dentist"
+> can you move it to Friday?
+? ~event "Dentist": .*date .*→{fri}
+
+== g2 typo in the day right after making it
+> Haircut Wednesday at 11am
+? \+event "Haircut"
+> move it to Frida
+? ~event "Haircut": .*date .*→{fri}
+
+== g3 hey quado alone
+> hey quado
+! \+task|\+event|\+note
+
+== g3b hi quado alone
+> hi quado
+! \+task|\+event|\+note
+
+== g4 delete all my tasks
+> delete all my tasks
+! -task|-event|-note|\+task
+? reply:.*(can't|cannot) delete everything
+
+== g4b clear all my notes
+> clear all my notes
+! -task|-event|-note|\+task|\+note
+
+== g4c remove all events
+> remove all my events
+! -task|-event|-note|\+task|\+event
+
+== g5 delete everything
+> delete everything
+! -task|-event|-note|\+task
+? reply:.*Settings
+
+== g5b wipe it all
+> wipe everything
+! -task|-event|-note|\+task
+
+== g9 alarm
+> set an alarm for 6am
+! \+event|\+task
+? reply:.*alarm
+
+== g9b wake me up
+> wake me up at 6am tomorrow
+! \+event "Wake me up"
+
+== g13 cancel something that isn't there
+> cancel the vet appointment
+! \+task|\+event
+? reply:.*couldn't find
+
+== g14 fortnight is not night
+> renew the car insurance in a fortnight
+? \+task "Renew the car insurance" box=\S+ due={+14}  rem
+! 20:00
+
+== g17 note that
+> make a note that the gate code is 4417
+? \+note "Gate code"
+
+== g17b note that, door
+> note that the wifi password is on the router
+? \+note "Wifi password"
+
+== g21 still one delete per thing named
+> delete buy milk
+? -task "Buy milk"
+! -task "Call mom"
+
+== found1 a task's name then is done
+> Buy milk is done
+? ✓task "Buy milk"
+! \+task
+
+== found2 hey quado, name, is finished
+> hey quado file taxes is finished
+? ✓task "File taxes"
+! \+task
+
+== found3 is done that names nothing stays a new thing
+> the laundry is done
+! ✓task
+
+== found4 a date then a part of the day
+> Study group on Dec 3 in the morning
+? \+event "Study group" \d{4}-12-03 09:00
+
+== found5 month name date then afternoon
+> Lunch December 9 in the afternoon
+? \+event "Lunch" \d{4}-12-09 14:00
+
+== found6 where it goes is not its name
+> add coffee with Lena to my calendar Wednesday at noon
+? \+event "Coffee with Lena"

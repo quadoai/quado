@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview for the Notes widget: a static twin of NotesWidget.kt at 2x2. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_preview_card"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2 NOTES"
+                android:textColor="#8FA7A8"
+                android:textSize="7sp"
+                android:fontFamily="@font/quadrant_regular" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Notes"
+                android:textColor="#F6F3EC"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/quadrant_bold" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_preview_accent_pill"
+            android:paddingStart="7dp"
+            android:paddingEnd="7dp"
+            android:text="+"
+            android:textColor="#00292B"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/quadrant_bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:orientation="vertical"
+        android:background="@drawable/widget_preview_cell"
+        android:padding="7dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PINNED"
+            android:textColor="#8FA7A8"
+            android:textSize="6sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/quadrant_bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Groceries"
+            android:textColor="#F6F3EC"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/quadrant_bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Milk, eggs, coffee, bread"
+            android:textColor="#AEC2C3"
+            android:textSize="8sp"
+            android:maxLines="1"
+            android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:orientation="vertical"
+        android:background="@drawable/widget_preview_cell"
+        android:padding="7dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trip packing"
+            android:textColor="#F6F3EC"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/quadrant_bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Passport, charger, jacket"
+            android:textColor="#AEC2C3"
+            android:textSize="8sp"
+            android:maxLines="1"
+            android:fontFamily="@font/quadrant_regular" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.quado.app",
+      "sha256_cert_fingerprints": [
+        "23:53:90:EC:3B:9F:99:FF:A7:38:DD:DD:D5:AD:E2:8D:C9:08:E1:40:8C:11:A9:BB:90:ED:51:C6:66:03:DF:17",
+        "63:A2:A1:2A:17:3C:AA:C6:7C:1C:41:1B:DB:54:05:A4:F1:23:3D:2A:56:0E:D1:19:A7:A7:FC:8E:0B:35:2D:4B"
+      ]
+    }
+  }
+]

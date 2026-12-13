@@ -1,0 +1,11 @@
+{
+  "name": "quado-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "python3 build.py && cf deploy dist"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.2"
+  }
+}
